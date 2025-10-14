@@ -138,11 +138,6 @@ docker run -it --rm \
         bp3global/camunda-lint bpmnlint
 ```
 
-bpmn:
-```bash
-docker run -v ${PWD}:/project -e PROJECT_PATH=/project bp3global/camunda-lint bpmnlint
-```
-
 dmn:
 ```shell
 docker run -it --rm \
@@ -150,10 +145,6 @@ docker run -it --rm \
     --env PROJECT_PATH=/project \
     --env DMN_RULES_PATH=/project/lint/dmn \
         bp3global/camunda-lint dmnlint
-```
-
-```bash
-docker run -v ${PWD}:/project -e PROJECT_PATH=/project bp3global/camunda-lint dmnlint
 ```
 
 both:
@@ -164,6 +155,16 @@ docker run -it --rm \
     --env BPMN_RULES_PATH=/project/lint/bpmn \
     --env DMN_RULES_PATH=/project/lint/dmn \
         bp3global/camunda-lint lint
+```
+
+If you prefer the simplified volume (-v) syntax (on macOS/Linux), use is as follows:
+bpmn:
+```bash
+docker run -v ${PWD}:/project -e BPMN_PATH=/project bp3global/camunda-lint bpmnlint
+```
+
+```bash
+docker run -v ${PWD}:/project -e DMN_PATH=/project bp3global/camunda-lint dmnlint
 ```
 
 both:
