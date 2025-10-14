@@ -158,11 +158,12 @@ docker run -it --rm \
 ```
 
 If you prefer the simplified volume (-v) syntax (on macOS/Linux), use is as follows:
+
 bpmn:
 ```bash
 docker run -v ${PWD}:/project -e BPMN_PATH=/project bp3global/camunda-lint bpmnlint
 ```
-
+dmn:
 ```bash
 docker run -v ${PWD}:/project -e DMN_PATH=/project bp3global/camunda-lint dmnlint
 ```
