@@ -125,7 +125,9 @@ Which would cause the project to look like this:
 When running the linter, just provide the path for the rules folder to be included and it'll be dynamically loaded 
 by the runner with the severity set to `warn`.
 
-For bpmn set the `BPMN_RULES_PATH` environment variable, if dmn set the `DMN_RULES_PATH` environment variable, or both:
+For bpmn set the `BPMN_RULES_PATH` environment variable, if dmn set the `DMN_RULES_PATH` environment variable, or both.
+
+For pathing, you can use either the explicit --mount syntax or the simple -v volume shortcut. The -v syntax is generally preferred for ease of use on Linux/macOS.
 
 bpmn:
 ```shell
@@ -134,6 +136,11 @@ docker run -it --rm \
     --env PROJECT_PATH=/project \
     --env BPMN_RULES_PATH=/project/lint/bpmn \
         bp3global/camunda-lint bpmnlint
+```
+
+bpmn:
+```bash
+docker run -v ${PWD}:/project -e PROJECT_PATH=/project bp3global/camunda-lint bpmnlint
 ```
 
 dmn:
@@ -145,6 +152,10 @@ docker run -it --rm \
         bp3global/camunda-lint dmnlint
 ```
 
+```bash
+docker run -v ${PWD}:/project -e PROJECT_PATH=/project bp3global/camunda-lint dmnlint
+```
+
 both:
 ```shell
 docker run -it --rm \
@@ -152,6 +163,14 @@ docker run -it --rm \
     --env PROJECT_PATH=/project \
     --env BPMN_RULES_PATH=/project/lint/bpmn \
     --env DMN_RULES_PATH=/project/lint/dmn \
+        bp3global/camunda-lint lint
+```
+
+both:
+```bash
+docker run -v ${PWD}:/project -e PROJECT_PATH=/project \
+    -e BPMN_RULES_PATH=/project/lint/bpmn \
+    -e DMN_RULES_PATH=/project/lint/dmn \
         bp3global/camunda-lint lint
 ```
 
@@ -252,11 +271,16 @@ This is self-explanatory, will tell all the components in `camunda-lint` to outp
 
 **NOTE:** For the packages to be verbose as well, need them to be aware of the `VERBOSE` environment variable.
 
-The recommended use of this capability is as below:
+The recommended use of this capability is explicit mount syntax:
 ```shell
 docker run -it --rm \
     --mount type=bind,src=${HOME}/my-process-project,dst=/project \
     --env PROJECT_PATH=/project \
     --env VERBOSE=true \
         bp3global/camunda-lint lint
+```
+
+If you prefer the simplified volume (-v) syntax (on macOS/Linux), use is as follows:
+```bash
+docker run -v ${PWD}:/project -e PROJECT_PATH=/project -e VERBOSE=true bp3global/camunda-lint lint
 ```
