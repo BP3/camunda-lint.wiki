@@ -264,7 +264,6 @@ docker run -it --rm \
 ```
 
 Using Simple Volume Shortcut (-v):
-This option is even simpler, as it assumes the current working directory (${PWD}) is the root of the project to be mounted directly to /project.
 
 ```bash
 docker run -it --rm \
