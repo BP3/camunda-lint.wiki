@@ -132,7 +132,7 @@ For pathing, you can use either the explicit --mount syntax or the simple -v vol
 bpmn:
 ```shell
 docker run -it --rm \
-    --mount type=bind,src=${HOME}/my-process-project,dst=/project \
+    --mount type=bind,src=${PWD}/my-process-project,dst=/project \
     --env PROJECT_PATH=/project \
     --env BPMN_RULES_PATH=/project/lint/bpmn \
         bp3global/camunda-lint bpmnlint
@@ -141,7 +141,7 @@ docker run -it --rm \
 dmn:
 ```shell
 docker run -it --rm \
-    --mount type=bind,src=${HOME}/my-process-project,dst=/project \
+    --mount type=bind,src=${PWD}/my-process-project,dst=/project \
     --env PROJECT_PATH=/project \
     --env DMN_RULES_PATH=/project/lint/dmn \
         bp3global/camunda-lint dmnlint
@@ -150,7 +150,7 @@ docker run -it --rm \
 both:
 ```shell
 docker run -it --rm \
-    --mount type=bind,src=${HOME}/my-process-project,dst=/project \
+    --mount type=bind,src=${PWD}/my-process-project,dst=/project \
     --env PROJECT_PATH=/project \
     --env BPMN_RULES_PATH=/project/lint/bpmn \
     --env DMN_RULES_PATH=/project/lint/dmn \
@@ -231,8 +231,8 @@ and also use the `plugin:` and ruleset as any other plugin.
 Finally, run the linter mounting the package and ensuring to include the `package.json` references:
 ```shell
 docker run -it --rm \
-    --mount type=bind,src=${HOME}/my-process-project,dst=/project \
-    --mount type=bind,src=${HOME}/local-rule-package,dst=/plugin -w /plugin \
+    --mount type=bind,src=${PWD}/my-process-project,dst=/project \
+    --mount type=bind,src=${PWD}/local-rule-package,dst=/plugin -w /plugin \
     --env BPMN_RULES_PATH=/project/lint/bpmn \
     --env DMN_RULES_PATH=/project/lint/dmn \
     --env PROJECT_PATH=/project \
@@ -255,7 +255,7 @@ Using the project structure example from above:
 
 ```shell
 docker run -it --rm \
-    --mount type=bind,src=${HOME}/my-process-project,dst=/project \
+    --mount type=bind,src=${PWD}/my-process-project,dst=/project \
     --env PROJECT_PATH=/project \
     --env BPMN_REPORT_FILEPATH=/project/lint/output/bpmnLintReport \
     --env DMN_REPORT_FILEPATH=/project/lint/output/dmnLintReport \
@@ -264,7 +264,7 @@ docker run -it --rm \
 ```
 
 **Using Simple Volume Shortcut (-v)**
-This option simplifies the syntax by mounting the current working directory (${PWD}) directly to the container's /project path. This is often preferred for CI/CD environments where the report file needs to land in the build workspace.
+This option is even simpler, as it assumes the current working directory (${PWD}) is the root of the project to be mounted directly to /project.
 
 ```bash
 docker run -it --rm \
@@ -288,7 +288,7 @@ This is self-explanatory, will tell all the components in `camunda-lint` to outp
 The recommended use of this capability is explicit mount syntax:
 ```shell
 docker run -it --rm \
-    --mount type=bind,src=${HOME}/my-process-project,dst=/project \
+    --mount type=bind,src=${PWD}/my-process-project,dst=/project \
     --env PROJECT_PATH=/project \
     --env VERBOSE=true \
         bp3global/camunda-lint lint
