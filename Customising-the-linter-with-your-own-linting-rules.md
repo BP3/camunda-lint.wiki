@@ -50,8 +50,6 @@ or if you want to specify a specific version
 }
 ```
 
-[Filipe] Need to check this behaves as intended with all the latest changes.
-
 You must also use the "alias" in the `rules` section if you have one
 ```shell
 # .bpmnlintrc
