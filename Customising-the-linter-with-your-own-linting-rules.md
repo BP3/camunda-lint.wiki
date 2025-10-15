@@ -263,7 +263,7 @@ docker run -it --rm \
         bp3global/camunda-lint lint
 ```
 
-**Using Simple Volume Shortcut (-v)**
+Using Simple Volume Shortcut (-v):
 This option is even simpler, as it assumes the current working directory (${PWD}) is the root of the project to be mounted directly to /project.
 
 ```bash
