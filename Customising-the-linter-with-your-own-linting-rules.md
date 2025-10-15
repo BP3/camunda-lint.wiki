@@ -126,6 +126,7 @@ by the runner with the severity set to `warn`.
 For bpmn set the `BPMN_RULES_PATH` environment variable, if dmn set the `DMN_RULES_PATH` environment variable, or both.
 
 For pathing, you can use either the explicit --mount or the volume syntax.
+
 bpmn:
 ```shell
 docker run -it --rm \
@@ -164,6 +165,7 @@ docker run -it --rm \
     --env BPMN_PATH=/project \
         bp3global/camunda-lint bpmnlint
 ```
+
 dmn:
 ```bash
 docker run -it --rm \
@@ -292,6 +294,7 @@ This is self-explanatory, will tell all the components in `camunda-lint` to outp
 **NOTE:** For the packages to be verbose as well, need them to be aware of the `VERBOSE` environment variable.
 
 The recommended use of this capability is explicit mount syntax:
+
 ```shell
 docker run -it --rm \
     --mount type=bind,src=${PWD}/my-process-project,dst=/project \
@@ -301,6 +304,7 @@ docker run -it --rm \
 ```
 
 If you prefer the volume syntax, use is as follows:
+
 ```bash
 docker run -it --rm \
     --volume ${PWD}:/project \
