@@ -158,7 +158,7 @@ If you prefer the volume syntax, use is as follows:
 
 bpmn:
 ```bash
-docker run \
+docker run -it --rm \
     --volume ${PWD}:/project \
     --env PROJECT_PATH=/project \
     --env BPMN_PATH=/project \
@@ -166,7 +166,7 @@ docker run \
 ```
 dmn:
 ```bash
-docker run \
+docker run -it --rm \
     --volume ${PWD}:/project \
     --env PROJECT_PATH=/project \
     --env DMN_PATH=/project \
@@ -175,7 +175,7 @@ docker run \
 
 both:
 ```bash
-docker run \
+docker run -it --rm \
     --volume ${PWD}:/project \
     --env PROJECT_PATH=/project \
     --env BPMN_RULES_PATH=/project/lint/bpmn \
