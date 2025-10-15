@@ -1,8 +1,7 @@
-# Camunda Lint
- ## [Home](Home)
+# [Camunda Lint](Home)
 
-# Using Camunda-Lint
- ## [Usage](Using-Camunda-Lint)
+# Usage
+ ## [Using Camunda-Lint](Using-Camunda-Lint)
 
 # Customizing the linter
  ## [Add your own linting rules](Customising-the-linter-with-your-own-linting-rules)
