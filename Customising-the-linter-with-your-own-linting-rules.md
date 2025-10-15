@@ -160,6 +160,7 @@ bpmn:
 ```bash
 docker run \
     --volume ${PWD}:/project \
+    --env PROJECT_PATH=/project \
     --env BPMN_PATH=/project \
         bp3global/camunda-lint bpmnlint
 ```
@@ -167,7 +168,8 @@ dmn:
 ```bash
 docker run \
     --volume ${PWD}:/project \
-    --env DMN_PAT=/project \
+    --env PROJECT_PATH=/project \
+    --env DMN_PATH=/project \
         bp3global/camunda-lint dmnlint
 ```
 
@@ -175,9 +177,9 @@ both:
 ```bash
 docker run \
     --volume ${PWD}:/project \
+    --env PROJECT_PATH=/project \
     --env BPMN_RULES_PATH=/project/lint/bpmn \
     --env DMN_RULES_PATH=/project/lint/dmn \
-    --env BPMN_PATH=/project \
         bp3global/camunda-lint lint
 ```
 
