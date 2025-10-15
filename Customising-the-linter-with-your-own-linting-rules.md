@@ -250,7 +250,7 @@ Reporting options include:
 
 **IMPORTANT:** the `console` format will only write to the console and not write to a file.
 
-In order to get a report it requires to select a file and a format.
+In order to generate a report file, you must set the target file path and the output format. 
 Using the project structure example from above:
 
 ```shell
@@ -260,6 +260,18 @@ docker run -it --rm \
     --env BPMN_REPORT_FILEPATH=/project/lint/output/bpmnLintReport \
     --env DMN_REPORT_FILEPATH=/project/lint/output/dmnLintReport \
     --env REPORT_FORMAT=junit \
+        bp3global/camunda-lint lint
+```
+
+**Using Simple Volume Shortcut (-v)**
+This option simplifies the syntax by mounting the current working directory (${PWD}) directly to the container's /project path. This is often preferred for CI/CD environments where the report file needs to land in the build workspace.
+
+```bash
+docker run -it --rm \
+-v ${PWD}:/project -e PROJECT_PATH=/project \
+-e BPMN_REPORT_FILEPATH=/project/lint/output/bpmnLintReport \
+-e DMN_REPORT_FILEPATH=/project/lint/output/dmnLintReport \
+-e REPORT_FORMAT=junit \
         bp3global/camunda-lint lint
 ```
 
