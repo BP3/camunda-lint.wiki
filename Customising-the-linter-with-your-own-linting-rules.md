@@ -154,7 +154,7 @@ docker run -it --rm \
         bp3global/camunda-lint lint
 ```
 
-If you prefer the simplified volume (-v) syntax (on macOS/Linux), use is as follows:
+If you prefer the volume syntax, use is as follows:
 
 bpmn:
 ```bash
@@ -268,8 +268,7 @@ docker run -it --rm \
         bp3global/camunda-lint lint
 ```
 
-Using Volume Syntax:
-
+If you prefer the volume syntax, use is as follows:
 ```bash
 docker run -it --rm \
     --volume ${PWD}:/project \
@@ -299,7 +298,7 @@ docker run -it --rm \
         bp3global/camunda-lint lint
 ```
 
-If you prefer the simplified volume (-v) syntax, use is as follows:
+If you prefer the volume syntax, use is as follows:
 ```bash
 docker run -it --rm \
     --volume ${PWD}:/project \
