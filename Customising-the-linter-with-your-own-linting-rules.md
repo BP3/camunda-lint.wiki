@@ -125,8 +125,7 @@ by the runner with the severity set to `warn`.
 
 For bpmn set the `BPMN_RULES_PATH` environment variable, if dmn set the `DMN_RULES_PATH` environment variable, or both.
 
-For pathing, you can use either the explicit --mount syntax or the simple -v volume shortcut. The -v syntax is generally preferred for ease of use on Linux/macOS.
-
+For pathing, you can use either the explicit --mount or the volume syntax.
 bpmn:
 ```shell
 docker run -it --rm \
@@ -159,18 +158,26 @@ If you prefer the simplified volume (-v) syntax (on macOS/Linux), use is as foll
 
 bpmn:
 ```bash
-docker run -v ${PWD}:/project -e BPMN_PATH=/project bp3global/camunda-lint bpmnlint
+docker run \
+    --volume ${PWD}:/project \
+    --env BPMN_PATH=/project \
+        bp3global/camunda-lint bpmnlint
 ```
 dmn:
 ```bash
-docker run -v ${PWD}:/project -e DMN_PATH=/project bp3global/camunda-lint dmnlint
+docker run \
+    --volume ${PWD}:/project \
+    --env DMN_PAT=/project \
+        bp3global/camunda-lint dmnlint
 ```
 
 both:
 ```bash
-docker run -v ${PWD}:/project -e PROJECT_PATH=/project \
-    -e BPMN_RULES_PATH=/project/lint/bpmn \
-    -e DMN_RULES_PATH=/project/lint/dmn \
+docker run \
+    --volume ${PWD}:/project \
+    --env BPMN_RULES_PATH=/project/lint/bpmn \
+    --env DMN_RULES_PATH=/project/lint/dmn \
+    --env BPMN_PATH=/project \
         bp3global/camunda-lint lint
 ```
 
@@ -261,14 +268,15 @@ docker run -it --rm \
         bp3global/camunda-lint lint
 ```
 
-Using Simple Volume Shortcut (-v):
+Using Volume Syntax:
 
 ```bash
 docker run -it --rm \
--v ${PWD}:/project -e PROJECT_PATH=/project \
--e BPMN_REPORT_FILEPATH=/project/lint/output/bpmnLintReport \
--e DMN_REPORT_FILEPATH=/project/lint/output/dmnLintReport \
--e REPORT_FORMAT=junit \
+    --volume ${PWD}:/project \
+    --env PROJECT_PATH=/project \
+    --env BPMN_REPORT_FILEPATH=/project/lint/output/bpmnLintReport \
+    --env DMN_REPORT_FILEPATH=/project/lint/output/dmnLintReport \
+    --env REPORT_FORMAT=junit \
         bp3global/camunda-lint lint
 ```
 
@@ -291,7 +299,11 @@ docker run -it --rm \
         bp3global/camunda-lint lint
 ```
 
-If you prefer the simplified volume (-v) syntax (on macOS/Linux), use is as follows:
+If you prefer the simplified volume (-v) syntax, use is as follows:
 ```bash
-docker run -v ${PWD}:/project -e PROJECT_PATH=/project -e VERBOSE=true bp3global/camunda-lint lint
+docker run -it --rm \
+    --volume ${PWD}:/project \
+    --env PROJECT_PATH=/project \
+    --env VERBOSE=true \
+        bp3global/camunda-lint lint
 ```
