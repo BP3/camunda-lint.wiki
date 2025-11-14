@@ -5,3 +5,8 @@ easily leveraged in a CI/CD pipeline.
 First we describe how to use the OOTB rules from Camunda. But, obviously, the real power of the linter
 comes from being able to develop your own rules and we will describe those below
 
+- Running camunda-lint
+- Which rules are bundled in camunda-lint
+- Using .bpmnlintrc to control which rules are applied
+- Extending camunda-lint by writing your own rules
+
