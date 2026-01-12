@@ -5,7 +5,7 @@ We recommend that you build your rules into an `npm` package and that you publis
 1. Publish your rules
 1. Add these rules into your `.bpmnlintrc` or `.dmnlintrc` file
 
-### Create your rule project
+## Create your rule project
 
 The following command creates a new rule project `my-plugin` using the `bpmn-plugin` template provided by Camunda
 (see [bpmn-plugin](https://github.com/nikku/create-bpmnlint-plugin))
@@ -14,7 +14,7 @@ npm init --scope=@bp3global bpmnlint-plugin my-plugin
 cd my-plugin
 ```
 
-### Publish your rule project
+## Publish your rule project
 
 [Joe] Can we give an example of `.npmrc`? What should it contain that is important
 
@@ -24,7 +24,7 @@ npm publish --access public
 # pushed into npmjs.org
 ```
 
-### Add rules package(s) to lintrc file
+## Add rules package(s) to lintrc file
 
 Adding npm hosted rules package/s to the lintrc file will automatically include them when running the linter.
 
@@ -87,13 +87,13 @@ or with a version
 }
 ```
 
-### Using an alternative registry for your package
+## Using an alternative registry for your package
 
-1. If your packages are not in the npmjs.org registry, or are there and private,
-   you will need to add an `.npmrc` file with details of where to find your packages and/or auth details
+If your packages are not in the npmjs.org registry, or are there and private,
+you will need to add an `.npmrc` file with details of where to find your packages and/or auth details
 
 
-### Using local/ad-hoc rules
+## Using local/ad-hoc rules
 
 When developing a new rule `my-new-bpmn-rule` locally and would like to include it without having to create and publish a plugin, this is possible.
 
@@ -203,8 +203,7 @@ docker run -it --rm \
         bp3global/camunda-lint lint
 ```
 
-
-### Using a local/unpublished package or your own plugin directory
+## Using a local/unpublished package or your own plugin directory
 
 If you have been developing a new rule `my-new-rule` locally as part of your `local-rule-package` and want to try it without 
 publishing the package, then there are a couple of options to tackle this:
@@ -269,6 +268,7 @@ docker run -it --rm \
 
 
 ### Reporting options
+
 As this is intended to be used in CI/CD pipelines, reporting output options have been added.
 Reporting options include:
 - console
