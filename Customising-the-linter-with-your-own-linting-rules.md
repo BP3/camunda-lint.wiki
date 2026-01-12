@@ -53,6 +53,8 @@ The typical custom rule package specification is thus
 }
 ```
 
+<br/>
+
 or if you want to specify a specific version
 
 ```shell
@@ -65,6 +67,8 @@ or if you want to specify a specific version
   "rules": {}
 }
 ```
+
+<br/>
 
 You must also use the "alias" in the `rules` section if you have one
 
@@ -81,6 +85,8 @@ You must also use the "alias" in the `rules` section if you have one
 }
 ```
 
+<br/>
+
 or with a version
 
 ```shell
@@ -96,11 +102,16 @@ or with a version
 }
 ```
 
+<br/>
+<br/>
+
 ## Using an alternative registry for your package
 
 If your packages are not in the npmjs.org registry, or are there and private,
 you will need to add an `.npmrc` file with details of where to find your packages and/or auth details
 
+<br/>
+<br/>
 
 ## Using local/ad-hoc rules
 
@@ -118,6 +129,8 @@ Using the typical project example, it'd be recommended to have it under `lint/bp
   }
 }
 ```
+
+<br/>
 
 Which would cause the project to look like this:
 
@@ -158,6 +171,8 @@ docker run -it --rm \
         bp3global/camunda-lint bpmnlint
 ```
 
+<br/>
+
 dmn:
 
 ```shell
@@ -167,6 +182,8 @@ docker run -it --rm \
     --env DMN_RULES_PATH=/project/lint/dmn \
         bp3global/camunda-lint dmnlint
 ```
+
+<br/>
 
 both:
 
@@ -191,6 +208,8 @@ docker run -it --rm \
         bp3global/camunda-lint bpmnlint
 ```
 
+<br/>
+
 dmn:
 
 ```bash
@@ -200,6 +219,8 @@ docker run -it --rm \
     --env DMN_PATH=/project \
         bp3global/camunda-lint dmnlint
 ```
+
+<br/>
 
 both:
 
@@ -211,6 +232,9 @@ docker run -it --rm \
     --env DMN_RULES_PATH=/project/lint/dmn \
         bp3global/camunda-lint lint
 ```
+
+<br/>
+<br/>
 
 ## Using a local/unpublished package or your own plugin directory
 
@@ -265,6 +289,7 @@ and also use the `plugin:` and ruleset as any other plugin.
 ```
 
 Finally, run the linter mounting the package and ensuring to include the `package.json` references:
+
 ```shell
 docker run -it --rm \
     --mount type=bind,src=${PWD}/my-process-project,dst=/project \
@@ -275,6 +300,8 @@ docker run -it --rm \
         bp3global/camunda-lint lint
 ```
 
+<br/>
+<br/>
 
 ### Reporting options
 
@@ -300,7 +327,11 @@ docker run -it --rm \
         bp3global/camunda-lint lint
 ```
 
+<br/>
+<br/>
+
 If you prefer the volume syntax, use is as follows:
+
 ```bash
 docker run -it --rm \
     --volume ${PWD}:/project \
@@ -315,6 +346,8 @@ Running the command above will create the following files if there's anything to
 - /project/lint/output/bpmnLintReport.xml
 - /project/lint/output/dmnLintReport.xml
 
+<br/>
+<br/>
 
 ### Verbose
 This is self-explanatory, will tell all the components in `camunda-lint` to output any and all available information about its execution to assist with any debugging that might be needed.
@@ -330,6 +363,8 @@ docker run -it --rm \
     --env VERBOSE=true \
         bp3global/camunda-lint lint
 ```
+
+<br/>
 
 If you prefer the volume syntax, use is as follows:
 
