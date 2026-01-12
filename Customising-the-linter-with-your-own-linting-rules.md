@@ -5,6 +5,8 @@ We recommend that you build your rules into an `npm` package and that you publis
 1. Publish your rules
 1. Add these rules into your `.bpmnlintrc` or `.dmnlintrc` file
 
+<br/>
+<br/>
 ## Create your rule project
 
 The following command creates a new rule project `my-plugin` using the `bpmn-plugin` template provided by Camunda
