@@ -6,22 +6,26 @@ We recommend that you build your rules into an `npm` package and that you publis
 1. Add these rules into your `.bpmnlintrc` or `.dmnlintrc` file
 
 ### Create your rule project
+
 The following command creates a new rule project `my-plugin` using the `bpmn-plugin` template provided by Camunda
 (see [bpmn-plugin](https://github.com/nikku/create-bpmnlint-plugin))
 ```shell
 npm init --scope=@bp3global bpmnlint-plugin my-plugin
 cd my-plugin
 ```
-<br>
+
 ### Publish your rule project
+
 [Joe] Can we give an example of `.npmrc`? What should it contain that is important
+
 ```shell
 # requires .npmrc
 npm publish --access public
 # pushed into npmjs.org
 ```
-<br>
+
 ### Add rules package(s) to lintrc file
+
 Adding npm hosted rules package/s to the lintrc file will automatically include them when running the linter.
 
 The full npm name for our package is `@bp3global/my-plugin` (or `@bp3global/my-plugin@^0.0.1` if we include the version). 
@@ -39,7 +43,9 @@ The typical custom rule package specification is thus
   "rules": {}
 }
 ```
+
 or if you want to specify a specific version
+
 ```shell
 # .bpmnlintrc
 {
@@ -52,6 +58,7 @@ or if you want to specify a specific version
 ```
 
 You must also use the "alias" in the `rules` section if you have one
+
 ```shell
 # .bpmnlintrc
 {
@@ -66,6 +73,7 @@ You must also use the "alias" in the `rules` section if you have one
 ```
 
 or with a version
+
 ```shell
 # .bpmnlintrc
 {
@@ -79,12 +87,14 @@ or with a version
 }
 ```
 
-#### Using an alternative registry for your package
+### Using an alternative registry for your package
+
 1. If your packages are not in the npmjs.org registry, or are there and private,
    you will need to add an `.npmrc` file with details of where to find your packages and/or auth details
 
 
-#### Using local/ad-hoc rules
+### Using local/ad-hoc rules
+
 When developing a new rule `my-new-bpmn-rule` locally and would like to include it without having to create and publish a plugin, this is possible.
 
 Using the typical project example, it'd be recommended to have it under `lint/bpmn` if it's a bpmn lint rule or `lint/dmn` if it's a dmn one.
@@ -101,6 +111,7 @@ Using the typical project example, it'd be recommended to have it under `lint/bp
 ```
 
 Which would cause the project to look like this:
+
 ```
 + my-process-project
   + .bpmnlintrc
@@ -129,6 +140,7 @@ For bpmn set the `BPMN_RULES_PATH` environment variable, if dmn set the `DMN_RUL
 For pathing, you can use either the explicit --mount or the volume syntax.
 
 bpmn:
+
 ```shell
 docker run -it --rm \
     --mount type=bind,src=${PWD}/my-process-project,dst=/project \
@@ -138,6 +150,7 @@ docker run -it --rm \
 ```
 
 dmn:
+
 ```shell
 docker run -it --rm \
     --mount type=bind,src=${PWD}/my-process-project,dst=/project \
@@ -147,6 +160,7 @@ docker run -it --rm \
 ```
 
 both:
+
 ```shell
 docker run -it --rm \
     --mount type=bind,src=${PWD}/my-process-project,dst=/project \
@@ -159,6 +173,7 @@ docker run -it --rm \
 If you prefer the volume syntax, use is as follows:
 
 bpmn:
+
 ```bash
 docker run -it --rm \
     --volume ${PWD}:/project \
@@ -168,6 +183,7 @@ docker run -it --rm \
 ```
 
 dmn:
+
 ```bash
 docker run -it --rm \
     --volume ${PWD}:/project \
@@ -177,6 +193,7 @@ docker run -it --rm \
 ```
 
 both:
+
 ```bash
 docker run -it --rm \
     --volume ${PWD}:/project \
@@ -187,7 +204,8 @@ docker run -it --rm \
 ```
 
 
-#### Using a local/unpublished package or your own plugin directory
+### Using a local/unpublished package or your own plugin directory
+
 If you have been developing a new rule `my-new-rule` locally as part of your `local-rule-package` and want to try it without 
 publishing the package, then there are a couple of options to tackle this:
 1. Treat the plugin as ad-hoc rules
@@ -250,7 +268,7 @@ docker run -it --rm \
 ```
 
 
-#### Reporting options
+### Reporting options
 As this is intended to be used in CI/CD pipelines, reporting output options have been added.
 Reporting options include:
 - console
@@ -289,7 +307,7 @@ Running the command above will create the following files if there's anything to
 - /project/lint/output/dmnLintReport.xml
 
 
-#### Verbose
+### Verbose
 This is self-explanatory, will tell all the components in `camunda-lint` to output any and all available information about its execution to assist with any debugging that might be needed.
 
 **NOTE:** For the packages to be verbose as well, need them to be aware of the `VERBOSE` environment variable.
