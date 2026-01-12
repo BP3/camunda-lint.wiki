@@ -162,7 +162,6 @@ For bpmn set the `BPMN_RULES_PATH` environment variable, if dmn set the `DMN_RUL
 For pathing, you can use either the explicit --mount or the volume syntax.
 
 bpmn:
-
 ```shell
 docker run -it --rm \
     --mount type=bind,src=${PWD}/my-process-project,dst=/project \
@@ -174,7 +173,6 @@ docker run -it --rm \
 <br/>
 
 dmn:
-
 ```shell
 docker run -it --rm \
     --mount type=bind,src=${PWD}/my-process-project,dst=/project \
@@ -186,7 +184,6 @@ docker run -it --rm \
 <br/>
 
 both:
-
 ```shell
 docker run -it --rm \
     --mount type=bind,src=${PWD}/my-process-project,dst=/project \
@@ -196,10 +193,12 @@ docker run -it --rm \
         bp3global/camunda-lint lint
 ```
 
+<br/>
+<br/>
+
 If you prefer the volume syntax, use is as follows:
 
 bpmn:
-
 ```bash
 docker run -it --rm \
     --volume ${PWD}:/project \
@@ -211,7 +210,6 @@ docker run -it --rm \
 <br/>
 
 dmn:
-
 ```bash
 docker run -it --rm \
     --volume ${PWD}:/project \
@@ -223,7 +221,6 @@ docker run -it --rm \
 <br/>
 
 both:
-
 ```bash
 docker run -it --rm \
     --volume ${PWD}:/project \
