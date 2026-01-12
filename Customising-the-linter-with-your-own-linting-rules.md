@@ -300,7 +300,7 @@ docker run -it --rm \
 <br/>
 <br/>
 
-### Reporting options
+## Reporting options
 
 As this is intended to be used in CI/CD pipelines, reporting output options have been added.
 Reporting options include:
@@ -346,7 +346,7 @@ Running the command above will create the following files if there's anything to
 <br/>
 <br/>
 
-### Verbose
+## Verbose
 This is self-explanatory, will tell all the components in `camunda-lint` to output any and all available information about its execution to assist with any debugging that might be needed.
 
 **NOTE:** For the packages to be verbose as well, need them to be aware of the `VERBOSE` environment variable.
