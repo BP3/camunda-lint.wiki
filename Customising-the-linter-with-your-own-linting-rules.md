@@ -7,6 +7,7 @@ We recommend that you build your rules into an `npm` package and that you publis
 
 <br/>
 <br/>
+
 ## Create your rule project
 
 The following command creates a new rule project `my-plugin` using the `bpmn-plugin` template provided by Camunda
@@ -15,6 +16,9 @@ The following command creates a new rule project `my-plugin` using the `bpmn-plu
 npm init --scope=@bp3global bpmnlint-plugin my-plugin
 cd my-plugin
 ```
+
+<br/>
+<br/>
 
 ## Publish your rule project
 
@@ -25,6 +29,9 @@ cd my-plugin
 npm publish --access public
 # pushed into npmjs.org
 ```
+
+<br/>
+<br/>
 
 ## Add rules package(s) to lintrc file
 
