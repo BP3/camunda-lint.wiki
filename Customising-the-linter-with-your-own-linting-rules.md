@@ -12,6 +12,7 @@ The following command creates a new rule project `my-plugin` using the `bpmn-plu
 npm init --scope=@bp3global bpmnlint-plugin my-plugin
 cd my-plugin
 ```
+<br>
 ### Publish your rule project
 [Joe] Can we give an example of `.npmrc`? What should it contain that is important
 ```shell
@@ -19,7 +20,7 @@ cd my-plugin
 npm publish --access public
 # pushed into npmjs.org
 ```
-
+<br>
 ### Add rules package(s) to lintrc file
 Adding npm hosted rules package/s to the lintrc file will automatically include them when running the linter.
 
