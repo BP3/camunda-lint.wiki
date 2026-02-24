@@ -3,7 +3,7 @@ We use the CycloneDX standard, a lightweight and modern SBOM specification.
 
 The recommended use of this capability is as below:
 ```shell
-docker run -it --rm BP3/camunda-lint sbom
+docker run -it --rm ghcr.io/bp3/camunda-lint sbom
 ```
 
 This will output the SBOM content in json format.
