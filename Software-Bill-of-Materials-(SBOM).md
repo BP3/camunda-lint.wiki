@@ -3,21 +3,7 @@ We use the CycloneDX standard, a lightweight and modern SBOM specification.
 
 The recommended use of this capability is as below:
 ```shell
-docker run -it --rm \
-    --mount type=bind,src=${PWD}/output-files,dst=/output-files \
-    --env SBOM_REPORT_PATH=/output-files \
-        bp3global/camunda-lint sbom
+docker run -it --rm BP3/camunda-lint sbom
 ```
 
-This will output the file under `/output-files/camunda-lint-sbom.json`.
-
-
-
-With that said, here's an alternative example for camunda-lint-sbom in XML:
-```shell
-docker run -it --rm \
-    --mount type=bind,src=${PWD}/output-files,dst=/output-files \
-    --env SBOM_REPORT_PATH=/output-files \
-    --env SBOM_REPORT_FORMAT=XML \
-        bp3global/camunda-lint sbom
-```
+This will output the SBOM content in json format.
