@@ -33,4 +33,6 @@ This will run the linter with a few assumptions:
 
 2. Search for the files to be linted under any and all directories under `/project`
 
+3. Show logs with logging level >= INFO
+
 TBD
