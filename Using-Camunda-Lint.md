@@ -31,7 +31,7 @@ To run the linter on the files in this project then use the following commands
 cd my-process-project
 
 # Use the "help" command to see options
-docker run -it --rm BP3/camunda-lint help
+docker run -it --rm ghcr.io/bp3/camunda-lint help
 A CI/CD automation wrapper for linting a Camunda 8 Web Modeler project.
 
 Usage: [COMMAND]
