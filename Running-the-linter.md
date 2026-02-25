@@ -1,8 +1,10 @@
 Running the linter relies on:
 - Mounting the project path
 - Configure the relevant path(s) using environment variable(s)
+
  <br/>
  <br/>
+
 The simplest lint command is:
 ```shell
 docker run -it --rm \
@@ -10,8 +12,10 @@ docker run -it --rm \
   -e PROJECT_PATH=/project \
   ghcr.io/bp3/camunda-lint lint
 ```
+
  <br/>
  <br/>
+
 This will run the linter with a few assumptions:
 
 1. Any error will trigger an interrupting exit (code 1)
@@ -40,6 +44,9 @@ This will run the linter with a few assumptions:
   rules: {}
 }
 ```
+
  <br/>
  <br/>
+
+
 TBD
