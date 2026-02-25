@@ -10,7 +10,8 @@ docker run -it --rm \
   ghcr.io/bp3/camunda-lint lint
 ```
 
-\n
+  
+  
 
 This will run the linter with a few assumptions:
 
