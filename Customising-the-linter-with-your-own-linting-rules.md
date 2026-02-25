@@ -2,8 +2,8 @@ We recommend that you build your rules into an `npm` package and that you publis
 (e.g. [npmjs.org](npmjs.org))
 
 1. Follow the documentation here to create your own rule(s) package(s)
-1. Publish your rules
-1. Add these rules into your `.bpmnlintrc` or `.dmnlintrc` file
+2. Publish your rules
+3. Add these rules into your `.bpmnlintrc` or `.dmnlintrc` file
 
 <br/>
 <br/>
@@ -13,7 +13,7 @@ We recommend that you build your rules into an `npm` package and that you publis
 The following command creates a new rule project `my-plugin` using the `bpmn-plugin` template provided by Camunda
 (see [bpmn-plugin](https://github.com/nikku/create-bpmnlint-plugin))
 ```shell
-npm init --scope=@bp3global bpmnlint-plugin my-plugin
+npm init --scope=@BP3 bpmnlint-plugin my-plugin
 cd my-plugin
 ```
 
@@ -37,7 +37,7 @@ npm publish --access public
 
 Adding npm hosted rules package/s to the lintrc file will automatically include them when running the linter.
 
-The full npm name for our package is `@bp3global/my-plugin` (or `@bp3global/my-plugin@^0.0.1` if we include the version). 
+The full npm name for our package is `@BP3/my-plugin` (or `@BP3/my-plugin@^0.0.1` if we include the version). 
 
 Adding a package to the lintrc file requires `plugin` as a prefix and a ruleset, typically `/recommended` or `/all` are used as rulesets, but this can vary.
 
@@ -47,7 +47,7 @@ The typical custom rule package specification is thus
 {
   "extends": [
     "bpmnlint:recommended", 
-    "plugin:@bp3global/my_plugin/recommended"
+    "plugin:@BP3/my_plugin/recommended"
   ],
   "rules": {}
 }
@@ -62,7 +62,7 @@ or if you want to specify a specific version
 {
   "extends": [
     "bpmnlint:recommended", 
-    "plugin:@bp3global/my_plugin@^0.0.1/recommended"
+    "plugin:@BP3/my_plugin@^0.0.1/recommended"
   ],
   "rules": {}
 }
@@ -77,10 +77,10 @@ You must also use the "alias" in the `rules` section if you have one
 {
   "extends": [
     "bpmnlint:recommended", 
-    "plugin:@bp3global/my_plugin/recommended"
+    "plugin:@BP3/my_plugin/recommended"
   ],
   "rules": {
-    "@bp3global/my_plugin/my-custom-rule":"off"
+    "@BP3/my_plugin/my-custom-rule":"off"
   }
 }
 ```
@@ -94,10 +94,10 @@ or with a version
 {
   "extends": [
     "bpmnlint:recommended", 
-    "plugin:@bp3global/my_plugin@^0.0.1/recommended"
+    "plugin:@BP3/my_plugin@^0.0.1/recommended"
   ],
   "rules": {
-    "@bp3global/my_plugin/my-custom-rule":"off"
+    "@BP3/my_plugin/my-custom-rule":"off"
   }
 }
 ```
@@ -167,7 +167,7 @@ docker run -it --rm \
     --mount type=bind,src=${PWD}/my-process-project,dst=/project \
     --env PROJECT_PATH=/project \
     --env BPMN_RULES_PATH=/project/lint/bpmn \
-        bp3global/camunda-lint bpmnlint
+        ghcr.io/bp3/camunda-lint bpmnlint
 ```
 
 <br/>
@@ -178,7 +178,7 @@ docker run -it --rm \
     --mount type=bind,src=${PWD}/my-process-project,dst=/project \
     --env PROJECT_PATH=/project \
     --env DMN_RULES_PATH=/project/lint/dmn \
-        bp3global/camunda-lint dmnlint
+        ghcr.io/bp3/camunda-lint dmnlint
 ```
 
 <br/>
@@ -190,7 +190,7 @@ docker run -it --rm \
     --env PROJECT_PATH=/project \
     --env BPMN_RULES_PATH=/project/lint/bpmn \
     --env DMN_RULES_PATH=/project/lint/dmn \
-        bp3global/camunda-lint lint
+        ghcr.io/bp3/camunda-lint lint
 ```
 
 <br/>
@@ -204,7 +204,7 @@ docker run -it --rm \
     --volume ${PWD}:/project \
     --env PROJECT_PATH=/project \
     --env BPMN_PATH=/project \
-        bp3global/camunda-lint bpmnlint
+        ghcr.io/bp3/camunda-lint bpmnlint
 ```
 
 <br/>
@@ -215,7 +215,7 @@ docker run -it --rm \
     --volume ${PWD}:/project \
     --env PROJECT_PATH=/project \
     --env DMN_PATH=/project \
-        bp3global/camunda-lint dmnlint
+        ghcr.io/bp3/camunda-lint dmnlint
 ```
 
 <br/>
@@ -227,7 +227,7 @@ docker run -it --rm \
     --env PROJECT_PATH=/project \
     --env BPMN_RULES_PATH=/project/lint/bpmn \
     --env DMN_RULES_PATH=/project/lint/dmn \
-        bp3global/camunda-lint lint
+        ghcr.io/bp3/camunda-lint lint
 ```
 
 <br/>
@@ -294,7 +294,7 @@ docker run -it --rm \
     --env BPMN_RULES_PATH=/project/lint/bpmn \
     --env DMN_RULES_PATH=/project/lint/dmn \
     --env PROJECT_PATH=/project \
-        bp3global/camunda-lint lint
+        ghcr.io/bp3/camunda-lint lint
 ```
 
 <br/>
@@ -321,7 +321,7 @@ docker run -it --rm \
     --env BPMN_REPORT_FILEPATH=/project/lint/output/bpmnLintReport \
     --env DMN_REPORT_FILEPATH=/project/lint/output/dmnLintReport \
     --env REPORT_FORMAT=junit \
-        bp3global/camunda-lint lint
+        ghcr.io/bp3/camunda-lint lint
 ```
 
 <br/>
@@ -336,7 +336,7 @@ docker run -it --rm \
     --env BPMN_REPORT_FILEPATH=/project/lint/output/bpmnLintReport \
     --env DMN_REPORT_FILEPATH=/project/lint/output/dmnLintReport \
     --env REPORT_FORMAT=junit \
-        bp3global/camunda-lint lint
+        ghcr.io/bp3/camunda-lint lint
 ```
 
 Running the command above will create the following files if there's anything to report:
@@ -358,7 +358,7 @@ docker run -it --rm \
     --mount type=bind,src=${PWD}/my-process-project,dst=/project \
     --env PROJECT_PATH=/project \
     --env VERBOSE=true \
-        bp3global/camunda-lint lint
+        ghcr.io/bp3/camunda-lint lint
 ```
 
 <br/>
@@ -370,5 +370,5 @@ docker run -it --rm \
     --volume ${PWD}:/project \
     --env PROJECT_PATH=/project \
     --env VERBOSE=true \
-        bp3global/camunda-lint lint
+        ghcr.io/bp3/camunda-lint lint
 ```
