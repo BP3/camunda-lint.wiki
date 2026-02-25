@@ -46,7 +46,16 @@ This will run the linter with a few assumptions:
 ```
 
  <br/>
+
+**NOTE:** As hinted above, it's possible to just run one of the linters instead of both: `lint = bpmnlint + dmnlint`
+
  <br/>
+
+**WARNING:** If running the `lint` option and the first linter finds errors, the execution stops there.
+
+ <br/>
+ <br/>
+
 
 
 TBD
