@@ -9,9 +9,7 @@ docker run -it --rm \
   -e PROJECT_PATH=/project \
   ghcr.io/bp3/camunda-lint lint
 ```
-
-  
-  
+ <br/>
 
 This will run the linter with a few assumptions:
 
