@@ -216,7 +216,18 @@ INFO: HTML report saved to: /project/dmn-lint-report.html
 
 ### Option :: Include ad-hoc rules :: BPMN_RULES_PATH, DMN_RULES_PATH
 
-TODO
+It is possible to run ad-hoc rules as part of the linting process.
+To do so, just make sure to provide the path where to find the rules, e.g.:
+
+```shell
+docker run -it --rm \
+  --mount type=bind,src=<my-project-path>,dst=/project \
+  -e PROJECT_PATH=/project \
+  -e BPMN_RULES_PATH=/project/rules/bpmn \
+  -e DMN_RULES_PATH=/project/rules/dmn \
+  -e REPORT_FORMAT=html
+  ghcr.io/bp3/camunda-lint lint
+```
 
  <br/>
 
