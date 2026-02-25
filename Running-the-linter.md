@@ -1,6 +1,6 @@
 Running the linter relies on:
 - Mounting the project path
-- Configure the relevant path(s) as environment variable(s)
+- Configure the relevant path(s) using environment variable(s)
 
 The simplest lint command is:
 ```shell
@@ -10,11 +10,17 @@ docker run -it --rm \
   ghcr.io/bp3/camunda-lint lint
 ```
 
+\n
+
 This will run the linter with a few assumptions:
 
-1. Any files to be linted, be it bpmn or dmn, will be in any directory under the provided project path.
+1. Any error will trigger an interrupting exit (code 1)
 
-2. Validate whether there are config files on the project path. If not generate default lint configurations for both BPMN and DMN linting:
+2. Show any log data with logging level >= `INFO`
+
+3. Any files to be linted, be it bpmn or dmn, will be in any directory under the provided project path.
+
+4. Validate whether there are `*lintrc` config files on the project path. If not, then default to the following lint configurations:
 
 ```javascript
 // BPMN
@@ -35,6 +41,6 @@ This will run the linter with a few assumptions:
 }
 ```
 
-3. Show any log data with logging level >= INFO
+
 
 TBD
