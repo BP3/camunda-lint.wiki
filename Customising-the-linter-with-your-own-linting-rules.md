@@ -1,5 +1,3 @@
-## Customising the linter with your own linting rules
-
 There are 3 methods to add your own rules to the linter:
 
 1. Ad-hoc rules (javascript files)
