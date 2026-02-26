@@ -2,8 +2,8 @@ There are 3 methods to add your own rules to the linter:
 
 1. Ad-hoc rules (javascript files)
 2. Create a custom bpmn/dmn lint plugin
-3. Publish a bpmn/dmn lint plugin (npm package)
-  3.1. Add your npm package to the corresponding lintrc
+3. Publish a bpmn/dmn lint plugin (npm package)<br/>
+3.1. Add your npm package to the corresponding lintrc
 
  <br/>
  <br/>
