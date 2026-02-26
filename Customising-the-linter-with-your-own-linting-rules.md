@@ -51,7 +51,7 @@ Putting these together is effectively akin to using the rules path to embed a cu
  <br/>
  <br/>
 
-### Publish a bpmnlint plugin (npm package)
+## Publish a bpmnlint plugin (npm package)
 
 We recommend that you build your rules into an `npm` package and that you publish it to a suitable registry
 (e.g. [npmjs.org](npmjs.org))
