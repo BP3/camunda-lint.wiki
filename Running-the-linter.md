@@ -14,6 +14,7 @@ docker run -it --rm \
   -e PROJECT_PATH=/project \
   ghcr.io/bp3/camunda-lint lint
 ```
+`PROJECT_PATH` is required!
 
  <br/>
  <br/>
