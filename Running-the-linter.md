@@ -23,13 +23,9 @@ When you specify `lint` as the command then the container will run the `bpmnlint
 
 ### This will run the linter with a few assumptions:
 
-1. Any error will trigger an interrupting exit (code 1)
-
-2. Show any log data with logging level >= `INFO`
-
-3. Any files to be linted, be it bpmn or dmn, will be in any directory under the provided project path.
-
-4. Validate whether there are `*lintrc` config files on the project path. If not, then default to the following lint configurations:
+1. Show any log data with logging level >= `INFO`
+1. Any files to be linted, be it bpmn or dmn, will be in any directory under the provided project path.
+1. Validate whether there are `*lintrc` config files on the project path. If not, then default to the following lint configurations:
 
 ```javascript
 // BPMN
