@@ -10,7 +10,6 @@ comes from being able to develop your own rules and we will describe how to achi
 
 - [Getting Started](Getting-Started)
 - [Running camunda-lint](Using-Camunda-Lint)
-- Which rules are bundled in camunda-lint
 - Using .bpmnlintrc to control which rules are applied
 - Extending camunda-lint by writing your own rules
 
