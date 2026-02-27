@@ -16,6 +16,8 @@ docker run -it --rm \
 ```
 `PROJECT_PATH` is required!
 
+When you specify `lint` as the command then the container will run the `bpmnlint` and `dmnlint` commands one after the other. Otherwise you can specify `bpmnlint` or `dmnlint` as the command to run just that linter.
+
  <br/>
  <br/>
 
