@@ -5,12 +5,12 @@ This setup creates a Docker image that extends camunda-lint with custom linting 
 ```
 your-project/
 │
-├── Dockerfile
 ├── bpmn/
 │   └── diagram.bpmn
 ├── rules/
 │   └── my-custom-rule.js
-└── .bpmnlintrc
+│── .bpmnlintrc
+├── Dockerfile
 ```
 
 ### Configuration file bpmnlintrc
