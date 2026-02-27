@@ -15,6 +15,7 @@ docker run -it --rm \
   ghcr.io/bp3/camunda-lint lint
 ```
 `PROJECT_PATH` is required!
+Output is echo'd to the screen (see options below if you want to the output to a file).
 
 When you specify `lint` as the command then the container will run the `bpmnlint` and `dmnlint` commands one after the other as separate passes over the project files. Otherwise you can specify `bpmnlint` or `dmnlint` as the command to run just that linter.
 
