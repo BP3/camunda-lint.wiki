@@ -13,3 +13,16 @@ comes from being able to develop your own rules and we will describe how to achi
 - Using .bpmnlintrc to control which rules are applied
 - Extending camunda-lint by writing your own rules
 
+----
+
+Site Map
+
+- Getting Started
+- Specifying Input 
+- Generating Output
+- Configuring the linters
+- Expansion
+  - Create a new image that contains your custom rules package
+  - Using your custom rules package with the `camunda-lint` base image
+  - Using custom rules without creating a package for them
+
