@@ -7,9 +7,9 @@ your-project/
 │
 ├── bpmn/
 │   └── diagram.bpmn
+│   └── .bpmnlintrc
 ├── rules/
 │   └── my-custom-rule.js
-│── .bpmnlintrc
 ├── Dockerfile
 ```
 
