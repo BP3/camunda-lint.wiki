@@ -23,7 +23,7 @@ Can easily be changed, for example: <br/>
 
  <br/>
 
-**Inside `/project`:**
+**Inside the container:**
 
 ```
 /project       => PROJECT_PATH
