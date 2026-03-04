@@ -12,49 +12,35 @@ docker run -it --rm \
  <br/>
 
 
-Two elements define the input location:
+**The inputs:**
 - `--mount type=bind,src=$PWD,dst=/project` <br/>
 => binds `$PWD` to the `/project` directory inside the container <br/>
+Can easily be changed, for example: <br/> 
+`--mount type=bind,src=/path/to/project/files,dst=/project` <br/>
+
 - `-e PROJECT_PATH=/project` <br/>
 => sets the base directory where to find models and configurations for the linters <br/>
 
  <br/>
 
-What is expected inside `/project`:
-- `.bpmnlintrc` => the bpmn linter json configuration
-- `.dmnlintrc` => the dmn linter json configuration
-- `models` => the bpmn and dmn files to be linted
-
- <br/>
+**Inside `/project`:**
 
 ```
 /project
---- .bpmnlintrc
---- .dmnlintrc
-+-- models
-  +-- ReviewRequest.bpmn
-  +-- ScoreRequest.dmn
-  +-- ...
+- .bpmnlintrc  => the bpmn linter json configuration
+- .dmnlintrc   => the dmn linter json configuration
++ models
+  - ReviewRequest.bpmn
+  - ScoreRequest.dmn
+  - ...
 ```
 
-To change the source path is as simple as replacing the `$PWD` with the desired path:
-`--mount type=bind,src=/path/to/project/files,dst=/project`
  <br/>
-It is also possible to have separate directories for bpmn and dmn: <br/>
 
-**Assumption:**
-```
-/bpmnProject
---- .bpmnlintrc
---- ReviewRequest.bpmn
---- ...
-/dmnProject
---- .dmnlintrc
---- ScoreRequest.dmn
---- ...
-```
+## Run lint and separate bpmn and dmn
 
-Command:
+<br/>
+
 ```shell
 docker run -it --rm \
     --mount type=bind,src=$PWD/bpmn,dst=/bpmnProject \
@@ -64,14 +50,22 @@ docker run -it --rm \
         ghcr.io/bp3/camunda-lint lint
 ```
 
+**Inside the container:**
+```
+/bpmnProject
+- .bpmnlintrc
+- ReviewRequest.bpmn
+- ...
+/dmnProject
+- .dmnlintrc
+- ScoreRequest.dmn
+- ...
+```
+
+
 ## Run only bpmnlint
-Assumption:
-```
-/project
---- .bpmnlintrc
---- ReviewRequest.bpmn
---- ...
-```
+
+ <br/>
 
 ```shell
 docker run -it --rm \
@@ -88,14 +82,22 @@ docker run -it --rm \
         ghcr.io/bp3/camunda-lint bpmnlint
 ```
 
-## Run only dmnlint
-Assumption:
+ <br/>
+
+**Inside the container:**
+
 ```
 /project
---- .dmnlintrc
---- ScoreRequest.dmn
---- ...
+- .bpmnlintrc
+- ReviewRequest.bpmn
+- ...
 ```
+
+ <br/>
+
+## Run only dmnlint
+
+ <br/>
 
 ```shell
 docker run -it --rm \
@@ -111,3 +113,14 @@ docker run -it --rm \
     -e DMN_PATH=/project \
         ghcr.io/bp3/camunda-lint bpmnlint
 ```
+
+ <br/>
+
+**Inside the container:**
+```
+/project
+- .dmnlintrc
+- ScoreRequest.dmn
+- ...
+```
+
