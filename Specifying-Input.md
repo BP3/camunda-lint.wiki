@@ -1,5 +1,7 @@
 ## Run lint on your project
 
+ <br/>
+
 ```shell
 docker run -it --rm \
     --mount type=bind,src=$PWD,dst=/project \
@@ -7,9 +9,14 @@ docker run -it --rm \
         ghcr.io/bp3/camunda-lint lint
 ```
 
+ <br/>
+
+
 Two elements define the input location:
 - `--mount type=bind,src=$PWD,dst=/project` => binds `$PWD` to the `/project` directory in the container
 - `-e PROJECT_PATH=/project` => sets the base directory where to find models and configurations for the linters
+
+ <br/>
 
 What is expected inside `/project`:
 - `.bpmnlintrc` => the bpmn linter json configuration
