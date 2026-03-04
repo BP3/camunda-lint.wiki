@@ -19,12 +19,11 @@ Two elements define the input location:
 => sets the base directory where to find models and configurations for the linters <br/>
 
  <br/>
-
 What is expected inside `/project`:
 - `.bpmnlintrc` => the bpmn linter json configuration
 - `.dmnlintrc` => the dmn linter json configuration
 - `models` => the bpmn and dmn files to be linted
-
+ <br/>
 ```
 /project
 --- .bpmnlintrc
@@ -37,9 +36,10 @@ What is expected inside `/project`:
 
 To change the source path is as simple as replacing the `$PWD` with the desired path:
 `--mount type=bind,src=/path/to/project/files,dst=/project`
+ <br/>
+It is also possible to have separate directories for bpmn and dmn: <br/>
 
-It is also possible to have separate directories for bpmn and dmn:
-Assumption:
+**Assumption:**
 ```
 /bpmnProject
 --- .bpmnlintrc
