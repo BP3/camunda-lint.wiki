@@ -19,11 +19,14 @@ Two elements define the input location:
 => sets the base directory where to find models and configurations for the linters <br/>
 
  <br/>
+
 What is expected inside `/project`:
 - `.bpmnlintrc` => the bpmn linter json configuration
 - `.dmnlintrc` => the dmn linter json configuration
 - `models` => the bpmn and dmn files to be linted
+
  <br/>
+
 ```
 /project
 --- .bpmnlintrc
