@@ -18,8 +18,8 @@ comes from being able to develop your own rules and we will describe how to achi
 Site Map
 
 - [Getting Started](Getting-Started)
-- Specifying Input
-- Generating Output
+- [Specifying Input](Specifying-Input)
+- [Generating Output](Generating-Output)
 - Configuring the linters
 - Expansion
   - Create a new image that contains your custom rules package
