@@ -16,7 +16,7 @@ docker run -it --rm \
 - `--mount type=bind,src=$PWD,dst=/project` <br/>
 => binds `$PWD` to the `/project` directory inside the container <br/>
 Can easily be changed, for example: <br/> 
-`--mount type=bind,src=/path/to/project/files,dst=/project` <br/>
+`--mount type=bind,src=</path/to/files>,dst=/project` <br/>
 
 - `-e PROJECT_PATH=/project` <br/>
 => sets the base directory where to find models and configurations for the linters <br/>
@@ -26,7 +26,7 @@ Can easily be changed, for example: <br/>
 **Inside `/project`:**
 
 ```
-/project
+/project       => PROJECT_PATH
 - .bpmnlintrc  => the bpmn linter json configuration
 - .dmnlintrc   => the dmn linter json configuration
 + models
@@ -35,6 +35,7 @@ Can easily be changed, for example: <br/>
   - ...
 ```
 
+ <br/>
  <br/>
 
 ## Run lint and separate bpmn and dmn
@@ -62,23 +63,18 @@ docker run -it --rm \
 - ...
 ```
 
+ <br/>
+ <br/>
 
 ## Run only bpmnlint
 
  <br/>
 
 ```shell
+# can use either PROJECT_PATH or BPMN_PATH
 docker run -it --rm \
     --mount type=bind,src=$PWD,dst=/project \
     -e PROJECT_PATH=/project \
-        ghcr.io/bp3/camunda-lint bpmnlint
-```
-
-or:
-```shell
-docker run -it --rm \
-    --mount type=bind,src=$PWD,dst=/project \
-    -e BPMN_PATH=/project \
         ghcr.io/bp3/camunda-lint bpmnlint
 ```
 
@@ -94,24 +90,18 @@ docker run -it --rm \
 ```
 
  <br/>
+ <br/>
 
 ## Run only dmnlint
 
  <br/>
 
 ```shell
+# can use either PROJECT_PATH or DMN_PATH
 docker run -it --rm \
     --mount type=bind,src=$PWD,dst=/project \
     -e PROJECT_PATH=/project \
-        ghcr.io/bp3/camunda-lint bpmnlint
-```
-
-or:
-```shell
-docker run -it --rm \
-    --mount type=bind,src=$PWD,dst=/project \
-    -e DMN_PATH=/project \
-        ghcr.io/bp3/camunda-lint bpmnlint
+        ghcr.io/bp3/camunda-lint dmnlint
 ```
 
  <br/>
