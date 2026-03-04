@@ -17,8 +17,8 @@ comes from being able to develop your own rules and we will describe how to achi
 
 Site Map
 
-- Getting Started
-- Specifying Input 
+- [Getting Started](Getting-Started)
+- Specifying Input
 - Generating Output
 - Configuring the linters
 - Expansion
