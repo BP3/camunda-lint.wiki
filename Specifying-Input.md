@@ -13,8 +13,8 @@ docker run -it --rm \
 
 
 Two elements define the input location:
-- `--mount type=bind,src=$PWD,dst=/project` => binds `$PWD` to the `/project` directory in the container
-- `-e PROJECT_PATH=/project` => sets the base directory where to find models and configurations for the linters
+- `--mount type=bind,src=$PWD,dst=/project` <br/> => binds `$PWD` to the `/project` directory in the container
+- `-e PROJECT_PATH=/project` <br/> => sets the base directory where to find models and configurations for the linters
 
  <br/>
 
