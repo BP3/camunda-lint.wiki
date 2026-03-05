@@ -10,7 +10,7 @@ docker run -it --rm \
  <br/>
 
 **Example output:** <br/><br/>
-<img width="1080" height="612" alt="camunda-lint-output-example" src="https://github.com/user-attachments/assets/afc33afc-7522-4507-8d0a-600d875aa83a" />
+<img width="1080" height="512" alt="camunda-lint-output-example" src="https://github.com/user-attachments/assets/afc33afc-7522-4507-8d0a-600d875aa83a" />
 </details>
 <details>
 <summary>Example output text:</summary>
