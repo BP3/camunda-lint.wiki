@@ -16,7 +16,7 @@ docker run -it --rm \
 <details>
 <summary>Example output text:</summary>
 
-```shell
+```
 INFO: Initializing the BPMN rules for linting (if needed)
 INFO: ---------------------------------------------------
 INFO: Installing the BPMN lint runner dependencies
