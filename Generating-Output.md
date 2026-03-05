@@ -29,8 +29,8 @@ INFO:  - Linting diagram: integrationTestProcess.bpmn...
 INFO: 
 ------------------------------------------------------------
 LINT RESULTS | Files: 1 | Errors: 0 | Warnings: 2
-INFO: JSON report saved to: /app/bpmn-lint-report.json
-INFO: LINT REPORT (Warnings):
+INFO: HTML report saved to: /project/bpmn-lint-report.html
+INFO: LINT REPORT:
  ℹ️ Info integrationTestProcess.bpmn › Event_0lqgajn: Event has a default id. Please provide a significant id! (@BP3/bpmn-rules/event-with-default-id)
  ℹ️ Info integrationTestProcess.bpmn › Process_ReviewRequest: Process has a empty name. Please provide a significant name! (@BP3/bpmn-rules/process-with-empty-name)
 
@@ -43,11 +43,13 @@ INFO: Plugins installed successfully.
 INFO: Running the BPMN linter
 INFO: ---------------------------------------------------
 INFO:  - Linting diagram: integrationTestDecision.dmn...
-INFO: 
+INFO:
 ------------------------------------------------------------
 LINT RESULTS | Files: 1 | Errors: 0 | Warnings: 0
-INFO: JSON report saved to: /app/dmn-lint-report.json
-INFO: LINT REPORT (Warnings):
+INFO: HTML report saved to: /app/lint-report-dmn.html
+INFO: LINT REPORT:
+
+ No issues found!
 
 INFO: Linting completed successfully.
 ```
