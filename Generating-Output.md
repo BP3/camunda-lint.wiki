@@ -15,7 +15,7 @@ docker run -it --rm \
 </details>
 <details>
 <summary>Example output text:</summary>
-<img width="1151" height="598" alt="camunda-lint-console-output-example" src="https://github.com/user-attachments/assets/cd6d63c9-a275-4a76-8751-268ae4a6f9a5" />
+<img width="1150" height="530" alt="camunda-lint-console-output-example" src="https://github.com/user-attachments/assets/cd6d63c9-a275-4a76-8751-268ae4a6f9a5" />
 
 ```shell
 INFO: Initializing the BPMN rules for linting (if needed)
@@ -85,7 +85,7 @@ docker run -it --rm \
 <details>
 <summary>HTML example</summary>
 
-<img width="1173" height="579" alt="camunda-lint-html-output-example" src="https://github.com/user-attachments/assets/269818eb-0b05-47b2-89dd-af9e47239755" />
+<img width="1170" height="520" alt="camunda-lint-html-output-example" src="https://github.com/user-attachments/assets/269818eb-0b05-47b2-89dd-af9e47239755" />
 
 </details>
 
