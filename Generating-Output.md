@@ -85,7 +85,7 @@ docker run -it --rm \
 <details>
 <summary>HTML example</summary>
 
-<img width="1170" height="520" alt="camunda-lint-html-output-example" src="https://github.com/user-attachments/assets/269818eb-0b05-47b2-89dd-af9e47239755" />
+<img width="932" height="606" alt="camunda-lint-html-output-example-2" src="https://github.com/user-attachments/assets/0d50c03c-aa71-4cb9-bb79-a57f3816345a" />
 
 </details>
 
