@@ -21,6 +21,19 @@ Can easily be changed, for example: <br/>
 - `-e PROJECT_PATH=/project` <br/>
 => sets the base directory where to find models and configurations for the linters <br/>
 
+<details>
+<summary>OPTION: use BPMN_PATH and DMN_PATH instead</summary>
+
+```shell
+docker run -it --rm \
+    --mount type=bind,src=$PWD,dst=/project \
+    -e BPMN_PATH=/project \
+    -e DMN_PATH=/project \
+        ghcr.io/bp3/camunda-lint lint
+```
+
+</details>
+
  <br/>
 
 **Inside the container:**
@@ -78,6 +91,18 @@ docker run -it --rm \
         ghcr.io/bp3/camunda-lint bpmnlint
 ```
 
+<details>
+<summary>OPTION: use BPMN_PATH instead</summary>
+
+```shell
+docker run -it --rm \
+    --mount type=bind,src=$PWD,dst=/project \
+    -e BPMN_PATH=/project \
+        ghcr.io/bp3/camunda-lint bpmnlint
+```
+
+</details>
+
  <br/>
 
 **Inside the container:**
@@ -103,6 +128,18 @@ docker run -it --rm \
     -e PROJECT_PATH=/project \
         ghcr.io/bp3/camunda-lint dmnlint
 ```
+
+<details>
+<summary>OPTION: use DMN_PATH instead</summary>
+
+```shell
+docker run -it --rm \
+    --mount type=bind,src=$PWD,dst=/project \
+    -e DMN_PATH=/project \
+        ghcr.io/bp3/camunda-lint dmnlint
+```
+
+</details>
 
  <br/>
 
