@@ -10,12 +10,11 @@ docker run -it --rm \
  <br/>
 
 **Example output:** <br/><br/>
-<img width="1150" height="575" alt="camunda-lint-console-output-example" src="https://github.com/user-attachments/assets/4b145293-d3f7-4228-a472-905058562ec0" />
+<img width="932" height="628" alt="camunda-lint-console-output-example-2" src="https://github.com/user-attachments/assets/b2477c82-1e81-47b4-9221-4fcf036fec03" />
 
 </details>
 <details>
 <summary>Example output text:</summary>
-<img width="1150" height="530" alt="camunda-lint-console-output-example" src="https://github.com/user-attachments/assets/cd6d63c9-a275-4a76-8751-268ae4a6f9a5" />
 
 ```shell
 INFO: Initializing the BPMN rules for linting (if needed)
