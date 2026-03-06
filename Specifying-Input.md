@@ -11,15 +11,25 @@ docker run -it --rm \
 
  <br/>
 
+> [!IMPORTANT]
+> ### The inputs:
+> - `--mount type=bind,src=$PWD,dst=/project` <br/>
+> - `-e PROJECT_PATH=/project` <br/>
 
-**The inputs:**
-- `--mount type=bind,src=$PWD,dst=/project` <br/>
-=> binds `$PWD` to the `/project` directory inside the container <br/>
-Can easily be changed, for example: <br/> 
-`--mount type=bind,src=</path/to/files>,dst=/project` <br/>
+ <br/> 
 
-- `-e PROJECT_PATH=/project` <br/>
-=> sets the base directory where to find models and configurations for the linters <br/>
+> [!TIP]
+> ### Input 1: Mount local files <br/>
+> `--mount type=bind,src=$PWD,dst=/project` binds `$PWD` to the `/project` directory in the container <br/>
+> Can easily be changed, e.g.: `--mount type=bind,src=</path/to/files>,dst=/project` <br/>
+
+ <br/> 
+
+> [!TIP]
+> ### Input 2: The path with the project files <br/>
+> `-e PROJECT_PATH=/project` tells the linters where to find the models and configurations <br/>
+
+ <br/>
 
 <details>
 <summary>OPTION: use BPMN_PATH and DMN_PATH instead</summary>
@@ -36,17 +46,18 @@ docker run -it --rm \
 
  <br/>
 
-**Inside the container:**
-
-```
-/project       => PROJECT_PATH
-- .bpmnlintrc  => the bpmn linter json configuration
-- .dmnlintrc   => the dmn linter json configuration
-+ models
-  - ReviewRequest.bpmn
-  - ScoreRequest.dmn
-  - ...
-```
+> [!NOTE]
+> ### Inside the container:
+> 
+> ```
+> /project       => PROJECT_PATH
+> - .bpmnlintrc  => the bpmn linter json configuration
+> - .dmnlintrc   => the dmn linter json configuration
+> + models
+>   - ReviewRequest.bpmn
+>   - ScoreRequest.dmn
+>   - ...
+> ```
 
  <br/>
  <br/>
@@ -64,17 +75,19 @@ docker run -it --rm \
         ghcr.io/bp3/camunda-lint lint
 ```
 
-**Inside the container:**
-```
-/bpmnProject
-- .bpmnlintrc
-- ReviewRequest.bpmn
-- ...
-/dmnProject
-- .dmnlintrc
-- ScoreRequest.dmn
-- ...
-```
+> [!NOTE]
+> ### Inside the container:
+> 
+> ```
+> /bpmnProject
+> - .bpmnlintrc
+> - ReviewRequest.bpmn
+> - ...
+> /dmnProject
+> - .dmnlintrc
+> - ScoreRequest.dmn
+> - ...
+> ```
 
  <br/>
  <br/>
@@ -105,14 +118,15 @@ docker run -it --rm \
 
  <br/>
 
-**Inside the container:**
-
-```
-/project
-- .bpmnlintrc
-- ReviewRequest.bpmn
-- ...
-```
+> [!NOTE]
+> ### Inside the container:
+> 
+> ```
+> /project
+> - .bpmnlintrc
+> - ReviewRequest.bpmn
+> - ...
+> ```
 
  <br/>
  <br/>
@@ -143,11 +157,12 @@ docker run -it --rm \
 
  <br/>
 
-**Inside the container:**
-```
-/project
-- .dmnlintrc
-- ScoreRequest.dmn
-- ...
-```
-
+> [!NOTE]
+> ### Inside the container:
+> 
+> ```
+> /project
+> - .dmnlintrc
+> - ScoreRequest.dmn
+> - ...
+> ```
