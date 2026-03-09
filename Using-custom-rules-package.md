@@ -1,7 +1,6 @@
 ## Run the linter with custom rules package
 
-Configure the package in the `lintrc` file:
-
+Configure the package in the `lintrc` file. Example using `.bpmnlintrc`:
 ```json
 {
   "extends": [
@@ -11,7 +10,16 @@ Configure the package in the `lintrc` file:
 }
 ```
 
+The command stays the same:
+```shell
+docker run -it --rm \
+  --mount type=bind,src=$(PWD),dst=/project \
+  -e PROJECT_PATH=/project \
+  custom-camunda-lint lint
+```
+
 When `camunda-lint` runs and finds any dependencies it doesn't know it'll record them and use `npm install` to install them.
+
 
 > [!IMPORTANT]
 > To be able to use `npm install` it'll be required to publish the package as described [here](https://docs.npmjs.com/creating-and-publishing-scoped-public-packages)
