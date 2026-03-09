@@ -13,7 +13,7 @@ Configure the package in the `lintrc` file. Example using `.bpmnlintrc`:
 The command stays the same:
 ```shell
 docker run -it --rm \
-  --mount type=bind,src=$(PWD),dst=/project \
+  --mount type=bind,src=${PWD},dst=/project \
   -e PROJECT_PATH=/project \
   custom-camunda-lint lint
 ```
