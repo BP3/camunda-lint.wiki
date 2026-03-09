@@ -6,7 +6,7 @@ Configure the package in the `lintrc` file:
 {
   "extends": [
     "bpmnlint/recommended",
-    "@myOrgScope/bpmnlint-plugin-my-lint-rules/myRuleset"
+    "@my-org-scope/bpmnlint-plugin-my-lint-rules/my-ruleset"
   ]
 }
 ```
