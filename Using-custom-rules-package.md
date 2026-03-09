@@ -13,6 +13,9 @@ Configure the package in the `lintrc` file:
 
 When `camunda-lint` runs and finds any dependencies it doesn't know it'll record them and use `npm install` to install them.
 
+> [!IMPORTANT]
+> To be able to use `npm install` it'll be required to publish the package as described [here](https://docs.npmjs.com/creating-and-publishing-scoped-public-packages)
+
 > [!NOTE]
 > It's possible to have plugin names without the `bpmnlint-plugin` prefix, <br/>
 > however we've observed occasional issues when not using it.
