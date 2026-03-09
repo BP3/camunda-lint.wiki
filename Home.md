@@ -23,6 +23,6 @@ Site Map
 - [Configuring the linters](Configuring-the-Linters)
 - Expansion
   - [Create a new image that contains your custom rules package](Create-a-new-image-that-contains-your-custom-rules-package)
-  - Using your custom rules package with the `camunda-lint` base image
-  - Using custom rules without creating a package for them
+  - [Using your custom rules package with the `camunda-lint` base image](Using-custom-rules-no-package)
+  - [Using custom rules without creating a package for them](Using-custom-rules-no-package)
 
