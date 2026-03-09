@@ -202,7 +202,7 @@ $ docker run -it --rm \
   -e PROJECT_PATH=/project \
   -e BPMN_REPORT_FILEPATH=/project/output/bpmn-lint-report \
   -e DMN_REPORT_FILEPATH=/project/output/dmn-lint-report \
-  -e REPORT_FORMAT=html
+  -e REPORT_FORMAT=html \
   ghcr.io/bp3/camunda-lint lint
 
 ...
@@ -225,7 +225,6 @@ docker run -it --rm \
   -e PROJECT_PATH=/project \
   -e BPMN_RULES_PATH=/project/rules/bpmn \
   -e DMN_RULES_PATH=/project/rules/dmn \
-  -e REPORT_FORMAT=html
   ghcr.io/bp3/camunda-lint lint
 ```
 
