@@ -24,5 +24,5 @@ Site Map
 - Expansion
   - [Create a new image that contains your custom rules package](Create-a-new-image-that-contains-your-custom-rules-package)
   - [Using your custom rules package with the `camunda-lint` base image](Using-your-custom-rules-package-with-the-camunda‐lint-base-image)
-  - [Using custom rules without creating a package for them](Using-custom-rules-no-package)
+  - [Using custom rules without creating a package for them](Using-custom-rules-without-creating-a-package-for-them)
 
