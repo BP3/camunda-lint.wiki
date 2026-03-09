@@ -98,8 +98,8 @@ docker run -it --rm \
 {
   "summary": {
     "totalFiles": 1,
-    "totalErrors": 0,
-    "totalWarnings": 2
+    "totalIssues": 2,
+    "totalErrors": 0
   },
   "issues": [
     {
