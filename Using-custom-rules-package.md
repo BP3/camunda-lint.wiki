@@ -1,0 +1,22 @@
+## Run the linter with custom rules package
+
+Configure the package in the `lintrc` file:
+
+```json
+{
+  "extends": [
+    "bpmnlint/recommended",
+    "@myOrgScope/bpmnlint-plugin-my-lint-rules/myRuleset"
+  ]
+}
+```
+
+When `camunda-lint` runs and finds any dependencies it doesn't know it'll record them and use `npm install` to install them.
+
+> [!NOTE]
+> It's possible to have plugin names without the `bpmnlint-plugin` prefix, <br/>
+> however we've observed occasional issues when not using it.
+
+> [!TIP]
+> See [create-bpmnlint-plugin](/nikku/create-bpmnlint-plugin) and [bpmnlint-plugin-example](/bpmn-io/bpmnlint-plugin-example) <br/>
+> on how to create and develop a custom rules package / plugin
