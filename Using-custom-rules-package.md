@@ -20,6 +20,13 @@ docker run -it --rm \
   camunda-lint lint
 ```
 
+Inside the container:
+```
+/project
+- .bpmnlintrc    => bpmnlint configuration from above
+- ...
+```
+
 When `camunda-lint` runs and finds any dependencies it doesn't know it'll record them and use `npm install` to install them.
 
 
