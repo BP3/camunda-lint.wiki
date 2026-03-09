@@ -16,7 +16,7 @@ The command stays the same:
 docker run -it --rm \
   --mount type=bind,src=$(PWD),dst=/project \
   -e PROJECT_PATH=/project \
-  custom-camunda-lint lint
+  camunda-lint lint
 ```
 
 When `camunda-lint` runs and finds any dependencies it doesn't know it'll record them and use `npm install` to install them.
