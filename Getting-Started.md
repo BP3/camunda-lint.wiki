@@ -8,7 +8,7 @@ docker run -it --rm \
 
 ## Run lint on your project
 
-Assuming your files are stored in a directory called `model`
+Assuming your files are stored in a directory called `model`, `camunda-lint` will find them anywhere under `/project`.
 
 ```sh
 docker run -it --rm \
