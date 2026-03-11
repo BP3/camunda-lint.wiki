@@ -1,4 +1,4 @@
-### [Camunda Lint](Home)
+# [Camunda Lint](Home)
 
 - ## [Getting Started](Getting-Started)
 - ## [Specifying Input](Specifying-Input)
