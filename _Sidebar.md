@@ -1,10 +1,10 @@
 ### [Camunda Lint](Home)
 
-### [Using Camunda-Lint](Using-Camunda-Lint)
-* [Running the linter](Running-the-linter)
-* [Changing the linter report/output](Changing-the-linter-output)
-
-### Customizing the linter
-* [Add your own linting rules](Customising-the-linter-with-your-own-linting-rules)
-
-### [SBOM - Software Bill of Materials](Software-Bill-of-Materials-(SBOM))
+- ## [Getting Started](Getting-Started)
+- ## [Specifying Input](Specifying-Input)
+- ## [Generating Output](Generating-Output)
+- ## [Configuring the linters](Configuring-the-Linters)
+- ## Expansion
+  - ### [Create a new image that contains your custom rules package](Create-a-new-image-that-contains-your-custom-rules-package)
+  - ### [Using your custom rules package with the `camunda-lint` base image](Using-your-custom-rules-package-with-the-camunda‐lint-base-image)
+  - ### [Using custom rules without creating a package for them](Using-custom-rules-without-creating-a-package-for-them)
