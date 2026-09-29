@@ -13,7 +13,6 @@ Assuming your files are stored in a directory called `model`. <br/>
 
 ```sh
 docker run -it --rm \
-    --mount type=bind,src=$PWD,dst=/project \
-    -e PROJECT_PATH=/project \
+    --mount type=bind,src=$PWD,dst=/project -w /project \
         ghcr.io/bp3/camunda-lint lint
 ```
