@@ -19,7 +19,7 @@ docker run -it --rm \
   -e PROJECT_PATH=/project \
   -e BPMN_RULES_PATH=/project/lint/bpmn \
   -e DMN_RULES_PATH=/project/lint/dmn \
-  ghcr.io/bp3/camunda-lint lint
+  bp3global/camunda-lint lint
 ```
 
 > [!IMPORTANT]

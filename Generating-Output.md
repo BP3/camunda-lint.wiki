@@ -4,7 +4,7 @@
 docker run -it --rm \
     --mount type=bind,src=$PWD,dst=/project \
     -e PROJECT_PATH=/project \
-        ghcr.io/bp3/camunda-lint lint
+        bp3global/camunda-lint lint
 ```
 
  <br/>
@@ -67,7 +67,7 @@ docker run -it --rm \
     -e BPMN_REPORT_PATH=/project/bmpn-report.json \
     -e DMN_REPORT_PATH=/project/dmn-report.json \
     -e REPORT_FORMAT=json \
-        ghcr.io/bp3/camunda-lint lint
+        bp3global/camunda-lint lint
 ```
 
 > [!IMPORTANT]

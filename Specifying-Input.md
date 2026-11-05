@@ -6,7 +6,7 @@
 docker run -it --rm \
     --mount type=bind,src=$PWD,dst=/project \
     -e PROJECT_PATH=/project \
-        ghcr.io/bp3/camunda-lint lint
+        bp3global/camunda-lint lint
 ```
 
  <br/>
@@ -39,7 +39,7 @@ docker run -it --rm \
     --mount type=bind,src=$PWD,dst=/project \
     -e BPMN_PATH=/project \
     -e DMN_PATH=/project \
-        ghcr.io/bp3/camunda-lint lint
+        bp3global/camunda-lint lint
 ```
 
 </details>
@@ -72,7 +72,7 @@ docker run -it --rm \
     --mount type=bind,src=$PWD/dmn,dst=/dmnProject \
     -e BPMN_PATH=/bpmnProject \
     -e DMN_PATH=/dmnProject \
-        ghcr.io/bp3/camunda-lint lint
+        bp3global/camunda-lint lint
 ```
 
 > [!NOTE]
@@ -101,7 +101,7 @@ docker run -it --rm \
 docker run -it --rm \
     --mount type=bind,src=$PWD,dst=/project \
     -e PROJECT_PATH=/project \
-        ghcr.io/bp3/camunda-lint bpmnlint
+        bp3global/camunda-lint bpmnlint
 ```
 
 <details>
@@ -111,7 +111,7 @@ docker run -it --rm \
 docker run -it --rm \
     --mount type=bind,src=$PWD,dst=/project \
     -e BPMN_PATH=/project \
-        ghcr.io/bp3/camunda-lint bpmnlint
+        bp3global/camunda-lint bpmnlint
 ```
 
 </details>
@@ -140,7 +140,7 @@ docker run -it --rm \
 docker run -it --rm \
     --mount type=bind,src=$PWD,dst=/project \
     -e PROJECT_PATH=/project \
-        ghcr.io/bp3/camunda-lint dmnlint
+        bp3global/camunda-lint dmnlint
 ```
 
 <details>
@@ -150,7 +150,7 @@ docker run -it --rm \
 docker run -it --rm \
     --mount type=bind,src=$PWD,dst=/project \
     -e DMN_PATH=/project \
-        ghcr.io/bp3/camunda-lint dmnlint
+        bp3global/camunda-lint dmnlint
 ```
 
 </details>

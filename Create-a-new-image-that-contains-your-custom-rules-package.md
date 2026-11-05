@@ -48,7 +48,7 @@ The Dockerfile defines the build instructions for creating a custom linting imag
 
 
 ```dockerfile
-FROM ghcr.io/bp3/camunda-lint:latest
+FROM bp3global/camunda-lint:latest
 
 COPY rules/ /app/bp3-dynamic-rules/rules/
 COPY bpmn/.bpmnlintrc /app/bp3-dynamic-rules/.bpmnlintrc

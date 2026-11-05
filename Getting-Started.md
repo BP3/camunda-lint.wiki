@@ -2,7 +2,7 @@
 
 ```sh
 docker run -it --rm \
-    ghcr.io/bp3/camunda-lint help
+    bp3global/camunda-lint help
 ```
 
 
@@ -14,5 +14,5 @@ Assuming your files are stored in a directory called `model`. <br/>
 ```sh
 docker run -it --rm \
     --mount type=bind,src=$PWD,dst=/project -w /project \
-        ghcr.io/bp3/camunda-lint lint
+        bp3global/camunda-lint lint
 ```

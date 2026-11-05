@@ -17,7 +17,7 @@ The command stays the same:
 docker run -it --rm \
   --mount type=bind,src=$(PWD),dst=/project \
   -e PROJECT_PATH=/project \
-  camunda-lint lint
+  bp3global/camunda-lint lint
 ```
 
 Inside the container:
