@@ -3,16 +3,14 @@
 ```shell
 docker run -it --rm \
     --mount type=bind,src=$PWD,dst=/project \
-    -e PROJECT_PATH=/project \
         bp3global/camunda-lint lint
 ```
 
- <br/>
+Each linter prints its progress, a `LINT RESULTS` summary and the list of issues found, and writes a report file (see [Get a report](#run-lint-and-get-a-report) below).
 
 **Example output:** <br/><br/>
 <img width="932" height="628" alt="camunda-lint-console-output-example-2" src="https://github.com/user-attachments/assets/b2477c82-1e81-47b4-9221-4fcf036fec03" />
 
-</details>
 <details>
 <summary>Example output text:</summary>
 
@@ -21,32 +19,32 @@ INFO: Initializing the BPMN rules for linting (if needed)
 INFO: ---------------------------------------------------
 INFO: Installing the BPMN lint runner dependencies
 INFO: ---------------------------------------------------
-INFO: Installing plugins referenced by /app/.bpmnlintrc: [ @BP3/bpmnlint-plugin-bpmn-rules ]
-INFO: Plugins installed successfully.
+INFO: Plugins referenced by /app/.bpmnlintrc: [ @BP3/bpmnlint-plugin-bpmn-rules ]
+INFO: All plugins are already installed.
 INFO: Running the BPMN linter
 INFO: ---------------------------------------------------
 INFO:  - Linting diagram: integrationTestProcess.bpmn...
 INFO: 
 ------------------------------------------------------------
 LINT RESULTS | Files: 1 | Errors: 0 | Warnings: 2
-INFO: HTML report saved to: /project/bpmn-lint-report.html
+INFO: JSON report saved to: /project/bpmn-lint-report.json
 INFO: LINT REPORT:
  ℹ️ Info integrationTestProcess.bpmn › Event_0lqgajn: Event has a default id. Please provide a significant id! (@BP3/bpmn-rules/event-with-default-id)
- ℹ️ Info integrationTestProcess.bpmn › Process_ReviewRequest: Process has a empty name. Please provide a significant name! (@BP3/bpmn-rules/process-with-empty-name)
+ ℹ️ Info integrationTestProcess.bpmn › Process_ReviewRequest: Process has an empty name. Please provide a significant name! (@BP3/bpmn-rules/process-with-empty-name)
 
 INFO: Initializing the DMN rules for linting (if needed)
 INFO: ---------------------------------------------------
 INFO: Installing the BPMN lint runner dependencies
 INFO: ---------------------------------------------------
-INFO: Installing plugins referenced by /app/.dmnlintrc: [  ]
-INFO: Plugins installed successfully.
+INFO: Plugins referenced by /app/.dmnlintrc: [  ]
+INFO: All plugins are already installed.
 INFO: Running the BPMN linter
 INFO: ---------------------------------------------------
 INFO:  - Linting diagram: integrationTestDecision.dmn...
-INFO:
+INFO: 
 ------------------------------------------------------------
 LINT RESULTS | Files: 1 | Errors: 0 | Warnings: 0
-INFO: HTML report saved to: /app/lint-report-dmn.html
+INFO: JSON report saved to: /project/dmn-lint-report.json
 INFO: LINT REPORT:
 
  No issues found!
@@ -56,32 +54,45 @@ INFO: Linting completed successfully.
 
 </details>
 
+> [!NOTE]
+> The run exits with a non-zero code only when **errors** are found. Warnings and info issues never fail the run.
+
  <br/>
 
 ## Run lint and get a report
 
+A report file is written for each linter on every run. Use these environment variables to choose where it goes and its format:
+
 ```shell
 docker run -it --rm \
     --mount type=bind,src=$PWD,dst=/project \
-    -e PROJECT_PATH=/project \
-    -e BPMN_REPORT_PATH=/project/bmpn-report.json \
-    -e DMN_REPORT_PATH=/project/dmn-report.json \
-    -e REPORT_FORMAT=json \
+    -e BPMN_REPORT_FILEPATH=/project/reports/bpmn-report \
+    -e DMN_REPORT_FILEPATH=/project/reports/dmn-report \
+    -e REPORT_FORMAT=html \
         bp3global/camunda-lint lint
 ```
 
-> [!IMPORTANT]
-> BPMN_REPORT_PATH and DMN_REPORT_PATH must:
-> - Have distinct file names
-> - Use container paths
+This writes `reports/bpmn-report.html` and `reports/dmn-report.html` in your project.
 
- <br/>
+| Variable | Purpose | Default |
+|---|---|---|
+| `BPMN_REPORT_FILEPATH` | Where to write the BPMN report | `bpmn-lint-report` in the working directory |
+| `DMN_REPORT_FILEPATH` | Where to write the DMN report | `dmn-lint-report` in the working directory |
+| `REPORT_FORMAT` | `json`, `html` or `junit`. Applies to both reports | `json` |
 
-> [!NOTE]
-> Available report formats:
-> - html
-> - json (default)
-> - junit
+### How the report filename is built
+
+- **Container paths.** The paths are inside the container. To get the report on your machine, write it under the mounted folder (`/project`). A relative path is relative to the working directory.
+- **The extension is added for you**: `.json`, `.html`, or `.xml` for `junit`. It's left off if the path already contains it.
+- **`-bpmn` / `-dmn` is added** unless the path already contains `bpmn` / `dmn` (anywhere, including a folder name). So the two reports never overwrite each other, even if you give both variables the same value.
+- **Missing folders are created.**
+
+| Setting | Report written to |
+|---|---|
+| *(nothing set)*, `REPORT_FORMAT=json` | `/project/bpmn-lint-report.json`, `/project/dmn-lint-report.json` |
+| `BPMN_REPORT_FILEPATH=/project/out`, `DMN_REPORT_FILEPATH=/project/out`, `REPORT_FORMAT=junit` | `/project/out-bpmn.xml`, `/project/out-dmn.xml` |
+| `BPMN_REPORT_FILEPATH=/project/reports/bpmn-results.json` | `/project/reports/bpmn-results.json` |
+| `DMN_REPORT_FILEPATH=reports/decisions` | `/project/reports/decisions-dmn.json` |
 
 <details>
 <summary>HTML example</summary>
@@ -113,7 +124,7 @@ docker run -it --rm \
       "file": "integrationTestProcess.bpmn",
       "rule": "@BP3/bpmn-rules/process-with-empty-name",
       "id": "Process_ReviewRequest",
-      "message": "Process has a empty name. Please provide a significant name!",
+      "message": "Process has an empty name. Please provide a significant name!",
       "category": "info"
     }
   ]
@@ -136,13 +147,12 @@ docker run -it --rm \
 ```
 
 </details>
+
  <br/>
 
 ## Run lint without keeping report files
 
-Every run writes a report file for each linter. There is no setting to turn this off. By default the files are written to the project directory, as `bpmn-lint-report.<format>` and `dmn-lint-report.<format>`.
-
-If you only want the console output and the exit code, point the reports at a path inside the container that is **not** mounted, such as `/tmp`:
+There is no setting to turn the report files off. If you only want the console output and the exit code, point the reports at a path inside the container that is **not** mounted, such as `/tmp`:
 
 ```shell
 docker run -it --rm \
@@ -164,3 +174,22 @@ The reports are still written, but inside the container, and `--rm` deletes them
 >   BPMN_REPORT_FILEPATH: /tmp/bpmn-lint-report
 >   DMN_REPORT_FILEPATH: /tmp/dmn-lint-report
 > ```
+
+ <br/>
+
+## Control the console output
+
+| Variable | Values | Effect |
+|---|---|---|
+| `LOG_LEVEL` | `debug`, `info` (default), `warn`, `error` | `debug` adds detail such as the full config and command lines. `warn` and `error` show only warnings and errors: the `LINT RESULTS` summary and the issue list are hidden too, so a clean run prints nothing. |
+| `CONSOLE_TABLE` | `false` | Hides the list of issues after the `LINT RESULTS` summary. The summary and the report file are unchanged. |
+
+```shell
+docker run -it --rm \
+    --mount type=bind,src=$PWD,dst=/project \
+    -e LOG_LEVEL=debug \
+        bp3global/camunda-lint lint
+```
+
+> [!NOTE]
+> With `CONSOLE_TABLE=false` the console currently prints `No issues found!` in place of the list, even when there are issues ([#154](https://github.com/BP3/camunda-lint/issues/154)). Use the summary counts or the report file to see the results.
