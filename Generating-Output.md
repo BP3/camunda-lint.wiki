@@ -136,3 +136,31 @@ docker run -it --rm \
 ```
 
 </details>
+ <br/>
+
+## Run lint without keeping report files
+
+Every run writes a report file for each linter. There is no setting to turn this off. By default the files are written to the project directory, as `bpmn-lint-report.<format>` and `dmn-lint-report.<format>`.
+
+If you only want the console output and the exit code, point the reports at a path inside the container that is **not** mounted, such as `/tmp`:
+
+```shell
+docker run -it --rm \
+    --mount type=bind,src=$PWD,dst=/project \
+    -e BPMN_REPORT_FILEPATH=/tmp/bpmn-lint-report \
+    -e DMN_REPORT_FILEPATH=/tmp/dmn-lint-report \
+        bp3global/camunda-lint lint
+```
+
+The reports are still written, but inside the container, and `--rm` deletes them when the container exits. Nothing is written to your project.
+
+> [!NOTE]
+> The console output and the exit code are unchanged. The run still fails (non-zero exit code) when errors are found, so this works in a CI/CD pipeline.
+
+> [!TIP]
+> In GitLab CI the job runs inside the `camunda-lint` container, which isn't removed at the end, but `/tmp` is still outside your project. Set the same variables in the job and the reports won't appear in your repository or job artifacts:
+> ```yaml
+> variables:
+>   BPMN_REPORT_FILEPATH: /tmp/bpmn-lint-report
+>   DMN_REPORT_FILEPATH: /tmp/dmn-lint-report
+> ```
