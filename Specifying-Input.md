@@ -109,7 +109,41 @@ docker run -it --rm \
 
 ## BPMN and DMN in separate folders
 
-If your BPMN and DMN models live in separate folders, each with its own configuration, run `bpmnlint` and `dmnlint` as two separate commands. Mount each folder and make it the working directory with `-w`:
+`camunda-lint` reads `.bpmnlintrc` and `.dmnlintrc` **only from the top of the working directory**. Configuration files in subfolders are ignored. So how you run it depends on where your configuration files are.
+
+### Configuration files in the parent folder
+
+```
+my-project
+- .bpmnlintrc
+- .dmnlintrc
++ bpmn
+  - ReviewRequest.bpmn
++ dmn
+  - ScoreRequest.dmn
+```
+
+Mount the parent folder and run `lint` once. Both linters search all subfolders, so they find the models in `bpmn` and `dmn`:
+
+```shell
+docker run -it --rm \
+    --mount type=bind,src=$PWD,dst=/project \
+        bp3global/camunda-lint lint
+```
+
+### Configuration files in each folder
+
+```
+my-project
++ bpmn
+  - .bpmnlintrc
+  - ReviewRequest.bpmn
++ dmn
+  - .dmnlintrc
+  - ScoreRequest.dmn
+```
+
+Run `bpmnlint` and `dmnlint` as two separate commands, mounting each folder as the working directory:
 
 ```shell
 docker run -it --rm \
@@ -134,5 +168,9 @@ Mounting each folder at `/project` means you don't need `-w`. If you mount them 
 > - ...                   - ...
 > ```
 
-> [!TIP]
-> If the two folders share a parent folder, you can also mount the parent at `/project` and run `lint` once. Both linters search all subfolders. The configuration files must then be in the parent folder.
+> [!WARNING]
+> Each mounted folder must contain its own configuration file at its top level: `.bpmnlintrc` in the BPMN folder, `.dmnlintrc` in the DMN folder.
+>
+> If the file isn't there, for example because it is in the parent folder or in a subfolder, `camunda-lint` does not report an error. It silently uses the built-in default configuration instead, so your own rules and settings are not applied.
+>
+> Don't run `lint` against a parent folder when the configuration files are in the subfolders: both linters will use their defaults.
