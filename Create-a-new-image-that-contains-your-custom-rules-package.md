@@ -94,7 +94,7 @@ COPY --chown=bp3user:bp3 rules/ /app/bp3-dynamic-rules/rules/
 You don't need to add `plugin:bp3-dynamic-rules/all` to `extends`; camunda-lint always includes it.
 
 > [!WARNING]
-> Don't combine built-in rule files with `BPMN_RULES_PATH` / `DMN_RULES_PATH` ([Using custom rules without creating a package for them](Using-custom-rules-without-creating-a-package-for-them)). Those variables **replace** the contents of `/app/bp3-dynamic-rules/rules/`, so the rules in the image disappear. A project rc that refers to one of them then fails with `cannot resolve rule <...> from <bpmnlint-plugin-bp3-dynamic-rules>`.
+> Don't combine built-in rule files with `BPMN_RULES_PATH` / `DMN_RULES_PATH` ([Using custom rules without creating a package for them](Using-custom-rules-without-creating-a-package-for-them)). Those variables **replace** the contents of `/app/bp3-dynamic-rules/rules/`, so the rules in the image disappear. A project rc that refers to one of them then fails with `cannot resolve rule <...> from <bpmnlint-plugin-bp3-dynamic-rules>`. Making the two work together is tracked in [#178](https://github.com/BP3/camunda-lint/issues/178).
 
 > [!NOTE]
 > The rules folder is shared by both linters. In `lint` mode, rules in it run against DMN files as well as BPMN, so check the element type (as `is(node, 'bpmn:Task')` does above) rather than reporting on every node.
