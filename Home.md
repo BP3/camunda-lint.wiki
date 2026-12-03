@@ -14,12 +14,11 @@ To turn on the compatibility rules, add the ruleset for your Camunda version to 
     "bpmnlint:recommended",
     "plugin:@BP3/bpmnlint-plugin-bpmn-rules/recommended",
     "plugin:camunda-compat/camunda-cloud-8-8"
-  ],
-  "moddleExtensions": {
-    "zeebe": "zeebe-bpmn-moddle/resources/zeebe.json"
-  }
+  ]
 }
 ```
+
+The Zeebe extension elements that these rules check are always loaded, so you don't need `moddleExtensions` for them (from 1.4.0; see [Moddle extensions](Configuring-the-Linters#moddle-extensions-in-moddleextensions)).
 
 The image includes rulesets for Camunda 8.0 to 8.11 (`camunda-cloud-8-0` ... `camunda-cloud-8-11`) and Camunda 7.19 to 7.24 (`camunda-platform-7-19` ... `camunda-platform-7-24`). See [Configuring the linters](Configuring-the-Linters) for more about rulesets and rule severities.
 
@@ -41,4 +40,7 @@ Site Map
   - [Create a new image that contains your custom rules package](Create-a-new-image-that-contains-your-custom-rules-package)
   - [Using your custom rules package with the `camunda-lint` base image](Using-your-custom-rules-package-with-the-camunda‐lint-base-image)
   - [Using custom rules without creating a package for them](Using-custom-rules-without-creating-a-package-for-them)
+- Reference
+  - [Image Tags and Platforms](Image-Tags-and-Platforms)
+  - [Exit Codes](Exit-Codes)
 

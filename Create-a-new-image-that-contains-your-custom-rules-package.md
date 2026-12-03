@@ -13,13 +13,13 @@ There are two ways to add the rules:
 ### Dockerfile
 
 ```dockerfile
-FROM bp3global/camunda-lint:1.3.1
+FROM bp3global/camunda-lint:1.4.0
 
 # Install into /app, which is where camunda-lint looks for plugins
 RUN cd /app && npm install --no-audit --no-fund bpmnlint-plugin-my-rules@1.0.0
 ```
 
-- Pin the base image to a release rather than `latest`, so a new camunda-lint release doesn't change your image without a rebuild you chose.
+- Pin the base image to a release rather than `latest`, so a new camunda-lint release doesn't change your image without a rebuild you chose. See [Image Tags and Platforms](Image-Tags-and-Platforms).
 - Run `npm install` in `/app`. Don't add `--no-save`: if a project's rc file later needs a plugin that isn't in the image, camunda-lint installs it at lint time, and npm can then remove packages that aren't recorded in `/app/package.json`.
 - To install from a file instead of a registry, `COPY` the `.tgz` produced by `npm pack` into the image and `npm install` that path.
 - For a package on a private registry, give `npm install` the registry's credentials at build time. Use a [build secret](https://docs.docker.com/build/building/secrets/) so the token doesn't end up in an image layer.
@@ -70,7 +70,7 @@ module.exports = function () {
 ### Dockerfile
 
 ```dockerfile
-FROM bp3global/camunda-lint:1.3.1
+FROM bp3global/camunda-lint:1.4.0
 
 COPY --chown=bp3user:bp3 rules/ /app/bp3-dynamic-rules/rules/
 ```

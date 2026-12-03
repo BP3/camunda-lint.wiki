@@ -44,7 +44,7 @@ Add a lintrc file per linter at the top of the working directory (by default `/p
 
 `extends`: the list of rulesets to be included <br/>
 `rules`: a map of rule names and severities <br/>
-`moddleExtensions`: additional packages required to run the rulesets <br/>
+`moddleExtensions`: extra element types for the parser, such as Camunda's Zeebe extension elements <br/>
 
  <br/>
 
@@ -90,7 +90,7 @@ The severities can be one of the following:
 - `warn`
 - `error`
 
-Only `error` makes the run fail. `warn` and `info` are reported, but the exit code is 0.
+Only `error` makes the run fail. `warn` and `info` are reported, but the exit code is 0. See [Exit Codes](Exit-Codes).
 
 A complete example:
 
@@ -102,12 +102,26 @@ A complete example:
   ],
   "rules": {
     "@BP3/bpmnlint-plugin-bpmn-rules/event-with-default-id": "info"
-  },
-  "moddleExtensions": {
-    "zeebe": "zeebe-bpmn-moddle/resources/zeebe.json"
   }
 }
 ```
 
 > [!TIP]
 > When several rulesets in `extends` set the same rule, the later one wins, and anything in `rules` overrides them all.
+
+### Moddle extensions in `moddleExtensions`
+
+A moddle extension tells the parser about elements that aren't part of the BPMN or DMN standard. Camunda 8 models store most of their settings in Zeebe extension elements (`zeebe:calledElement`, `zeebe:taskDefinition`, `zeebe:ioMapping` and so on), and the camunda-compat rules need these parsed with their types to check them.
+
+- **The Zeebe extension is always loaded for BPMN**, whether or not your `.bpmnlintrc` lists it, so you don't need `moddleExtensions` for Camunda 8 models. Any entries you add are loaded as well as Zeebe.
+- **Each entry maps a prefix to a moddle descriptor** (a JSON file or a module that exports one):
+  - a path starting with `.` is relative to the folder containing your `.bpmnlintrc` / `.dmnlintrc`, for example `"custom": "./descriptors/custom.json"`;
+  - anything else is looked up as an npm module path among the packages in the image, for example `"zeebe": "zeebe-bpmn-moddle/resources/zeebe.json"`.
+- **To turn the Zeebe extension off**, set it to `null`: `"moddleExtensions": { "zeebe": null }`.
+- **If an extension can't be loaded, the run stops** with exit code 1 and an error that names it, for example:
+  ```
+  ERROR: Could not load moddle extension <custom> from /project/missing.json: Cannot find module '/project/missing.json'
+  ```
+
+> [!NOTE]
+> Before 1.4.0, `moddleExtensions` was ignored and the Zeebe extension was never loaded. camunda-compat then reported correctly modelled elements as missing their extensions, for example `Element of type <bpmn:CallActivity> must have one extension element of type <zeebe:CalledElement> (camunda-compat/called-element)`, and rules that check Zeebe settings (such as `camunda-compat/variable-name`) never reported anything. If you turned rules off or down to `warn` to work around this, you can turn them back on. After upgrading you may also see findings that were missed before.
